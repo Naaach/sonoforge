@@ -1,3 +1,4 @@
+import { evento } from '../analytics';
 export type Locale = 'es' | 'en';
 
 const KEY = 'timbre.locale.v1';
@@ -17,6 +18,7 @@ class LocaleStore {
   }
 
   set(l: Locale): void {
+    if (l !== this.locale) evento('idioma-cambiado', { idioma: l });
     this.locale = l;
     if (typeof localStorage !== 'undefined') {
       try {

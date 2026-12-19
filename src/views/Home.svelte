@@ -49,11 +49,23 @@
         {tr('Un laboratorio de síntesis en tu navegador. Conecta tu teclado MIDI y aprende construyendo: del primer oscilador a tu propio kit de sonidos.')}
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href={`#/curso/${continueLesson.lesson.id}`}>
+        <a
+          class="btn btn-primary btn-lg"
+          href={`#/curso/${continueLesson.lesson.id}`}
+          data-ev="navegacion"
+          data-ev-origen="portada"
+          data-ev-destino="curso"
+        >
           {completedCount > 0 ? tr('Seguir aprendiendo') : tr('Empezar el curso')}
           <Ico n="right" size={17} />
         </a>
-        <a class="btn btn-secondary btn-lg" href="#/laboratorio">{tr('Abrir laboratorio')}</a>
+        <a
+          class="btn btn-secondary btn-lg"
+          href="#/laboratorio"
+          data-ev="navegacion"
+          data-ev-origen="portada"
+          data-ev-destino="laboratorio"
+        >{tr('Abrir laboratorio')}</a>
       </div>
       <p class="hero-meta">
         {#if completedCount > 0}

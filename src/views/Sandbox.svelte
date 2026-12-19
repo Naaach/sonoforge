@@ -5,6 +5,7 @@
   import { synth } from '../lib/stores/synth.svelte';
   import { presets } from '../lib/stores/presets.svelte';
   import { toasts } from '../lib/stores/ui.svelte';
+  import { evento } from '../lib/analytics';
   import { tr, trf } from '../lib/i18n';
   import SynthSections from '../lib/components/SynthSections.svelte';
   import Oscilloscope from '../lib/components/Oscilloscope.svelte';
@@ -35,6 +36,7 @@
   );
 
   function loadSelected(): void {
+    evento('preset-cargado', { preset: selected.startsWith('u-') ? 'propio' : selected });
     if (selected.startsWith('u-')) {
       const p = presets.userPresets.find((x) => x.id === selected);
       if (p) synth.setAll(p.params);

@@ -3,6 +3,7 @@ import { SECTIONS } from '../synth-config';
 import { synth } from './synth.svelte';
 import { toasts } from './ui.svelte';
 import { tr, trf } from '../i18n';
+import { evento, unaVez } from '../analytics';
 
 const STORE_KEY = 'timbre.midi.v1';
 
@@ -156,6 +157,7 @@ class MidiStore {
       this.refresh();
       return;
     }
+    unaVez('midi-conectar-clic', 'midi-conectar-clic');
     this.status = 'requesting';
     this.error = null;
     try {
@@ -199,6 +201,7 @@ class MidiStore {
       });
     });
     this.inputs = list;
+    if (list.some((i) => i.connected)) unaVez('midi-conectado', 'midi-conectado');
     this.autoProfile();
   }
 
@@ -219,6 +222,7 @@ class MidiStore {
     this.bindings = { ...p.bindings };
     this.learnTarget = null;
     this.persistBindings();
+    if (chosen) evento('midi-perfil-cambiado', { perfil: id });
     if (chosen) toasts.push(trf('Perfil cargado: {name}', { name: tr(p.name) }), 'ok');
   }
 
@@ -299,6 +303,7 @@ class MidiStore {
     this.bindings = next;
     this.learnTarget = null;
     this.persistBindings();
+    evento('midi-learn-asignado', { parametro: path });
     const knob = KNOB_BY_PATH.get(path);
     toasts.push(trf('Asignado: {control} → {target}', { control: this.labelForKey(key), target: tr(knob?.label ?? path) }), 'ok');
   }

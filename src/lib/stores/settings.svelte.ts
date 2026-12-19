@@ -1,3 +1,4 @@
+import { evento } from '../analytics';
 const KEY = 'timbre.settings.v1';
 
 export type Theme = 'light' | 'dark';
@@ -34,6 +35,7 @@ class SettingsStore {
   }
 
   setTheme(theme: Theme): void {
+    if (theme !== this.theme) evento('tema-cambiado', { tema: theme });
     this.theme = theme;
     if (typeof localStorage !== 'undefined') {
       try {

@@ -223,7 +223,12 @@
       <span class="sb-seg">midi <b class:on={midi.connected}>{midi.connected ? 'on' : 'off'}</b></span>
       <span class="sb-seg">{locale.locale}</span>
       <span class="sb-seg sb-grow">{trf('{done} de {total} lecciones completadas', { done: progress.completed.length, total: TOTAL_LESSONS })}</span>
-      <a class="sb-seg sb-credit" href="https://nachodiaz.es" target="_blank" rel="noopener noreferrer">{tr('creada por')} nachodiaz.es</a>
+      <a class="sb-seg sb-credit" href="https://nachodiaz.es"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-ev="enlace-externo"
+        data-ev-destino="nachodiaz"
+      >{tr('creada por')} nachodiaz.es</a>
     </footer>
   </div>
 </div>

@@ -1,3 +1,4 @@
+import { evento } from '../analytics';
 import type { SynthParams } from '../audio/params';
 
 const KEY = 'timbre.presets.v1';
@@ -38,6 +39,7 @@ class PresetsStore {
   }
 
   save(name: string, params: SynthParams): UserPreset {
+    evento('preset-guardado');
     const cleanName = name.trim() || 'Mi sonido';
     const id =
       typeof crypto !== 'undefined' && 'randomUUID' in crypto

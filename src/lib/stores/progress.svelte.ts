@@ -1,3 +1,6 @@
+import { MODULES, TOTAL_LESSONS } from '../content/course';
+import { evento } from '../analytics';
+
 const KEY = 'timbre.progress.v1';
 
 function pad(n: number): string {
@@ -104,6 +107,7 @@ class ProgressStore {
     if (!correct) return;
     if (!this.quizCorrect.includes(id)) {
       this.quizCorrect = [...this.quizCorrect, id];
+      evento('quiz-acertado', { quiz: id });
       this.touchDay();
       this.persist();
     }
@@ -112,6 +116,7 @@ class ProgressStore {
   achieveChallenge(id: string): void {
     if (this.challenges.includes(id)) return;
     this.challenges = [...this.challenges, id];
+    evento('reto-superado', { reto: id });
     this.touchDay();
     this.persist();
   }
@@ -129,9 +134,19 @@ class ProgressStore {
     if (!this.completed.includes(id)) {
       this.completed = [...this.completed, id];
       this.touchDay();
+      this.trackCompletion(id);
     }
     this.lastLessonId = id;
     this.persist();
+  }
+
+  private trackCompletion(id: string): void {
+    const mod = MODULES.find((m) => m.lessons.some((l) => l.id === id));
+    evento('leccion-completada', { leccion: id, modulo: mod?.id ?? '' });
+    if (mod && mod.lessons.every((l) => this.completed.includes(l.id))) {
+      evento('modulo-completado', { modulo: mod.id });
+    }
+    if (this.completed.length >= TOTAL_LESSONS) evento('curso-completado');
   }
 
   setLastLesson(id: string): void {
