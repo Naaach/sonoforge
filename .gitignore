@@ -1,0 +1,10 @@
+node_modules
+dist
+.vite
+.svelte-kit
+*.local
+.DS_Store
+.impeccable/review
+.playwright
+.tmp
+.bun-cache
