@@ -167,6 +167,7 @@ export const EN: Record<string, string> = {
   'ADSR: cómo evoluciona la amplitud (y el filtro).': 'ADSR: how amplitude (and the filter) evolves over time.',
   'Tu laboratorio': 'Your laboratory',
   'MPK conectado': 'MPK connected',
+  Estado: 'Status',
   'Teclado virtual': 'Virtual keyboard',
   'Bajar una octava': 'Octave down',
   'Subir una octava': 'Octave up',

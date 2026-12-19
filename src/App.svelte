@@ -225,8 +225,12 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
       {/if}
     </main>
 
-    <footer class="app-footer">
-      {trf('Sonoforge · laboratorio de síntesis · {done} de {total} lecciones completadas', { done: progress.completed.length, total: TOTAL_LESSONS })}
+    <footer class="app-footer" aria-label={tr('Estado')}>
+      <span class="sb-seg sb-brand">sonoforge v{__APP_VERSION__}</span>
+      <span class="sb-seg">audio <b class:on={synth.audioReady}>{synth.audioReady ? 'on' : 'off'}</b></span>
+      <span class="sb-seg">midi <b class:on={midi.connected}>{midi.connected ? 'on' : 'off'}</b></span>
+      <span class="sb-seg">{locale.locale}</span>
+      <span class="sb-seg sb-grow">{trf('{done} de {total} lecciones completadas', { done: progress.completed.length, total: TOTAL_LESSONS })}</span>
     </footer>
   </div>
 </div>
