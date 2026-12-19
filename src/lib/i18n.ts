@@ -20,8 +20,8 @@ export const EN: Record<string, string> = {
   'Esperando permiso…': 'Waiting for permission…',
   'Permiso denegado. Reintenta en Ajustes.': 'Permission denied. Try again in Settings.',
   'Conectado · listo para tocar': 'Connected · ready to play',
-  'Conecta el MPK por USB y actualiza.': 'Connect the MPK via USB and refresh.',
-  'Conecta tu Akai MPK Mini MK3.': 'Connect your Akai MPK Mini MK3.',
+  'Conecta el teclado por USB y actualiza.': 'Connect the keyboard via USB and refresh.',
+  'Conecta tu teclado MIDI.': 'Connect your MIDI keyboard.',
   'Saltar al contenido': 'Skip to content',
   'Sonoforge, ir al inicio': 'Sonoforge, go to home',
   'laboratorio de sonido': 'sound laboratory',
@@ -53,8 +53,8 @@ export const EN: Record<string, string> = {
 
   // --- Home.svelte ----------------------------------------------------------
   'El sonido se entiende cuando lo ves.': 'Sound makes sense when you see it.',
-  'Un laboratorio de síntesis en tu navegador. Conecta tu Akai MPK Mini MK3 y aprende construyendo: del primer oscilador a tu propio kit de sonidos.':
-    'A synthesis lab in your browser. Connect your Akai MPK Mini MK3 and learn by building: from the first oscillator to your own sound kit.',
+  'Un laboratorio de síntesis en tu navegador. Conecta tu teclado MIDI y aprende construyendo: del primer oscilador a tu propio kit de sonidos.':
+    'A synthesis lab in your browser. Connect your MIDI keyboard and learn by building: from the first oscillator to your own sound kit.',
   'Seguir aprendiendo': 'Keep learning',
   'Empezar el curso': 'Start the course',
   'Abrir laboratorio': 'Open the lab',
@@ -64,11 +64,11 @@ export const EN: Record<string, string> = {
   'Sintetizador en vivo': 'Live synthesizer',
   'Toca una tecla y mira la onda que genera el oscilador.': 'Press a key and watch the wave the oscillator generates.',
   'Primeros pasos': 'First steps',
-  'Conecta tu MPK': 'Connect your MPK',
+  'Conecta tu teclado': 'Connect your keyboard',
   'Por USB. La app lo detecta solo.': 'Via USB. The app detects it automatically.',
   Listo: 'Ready',
   'Toca una nota': 'Play a note',
-  'Con el MPK o con el teclado de arriba.': 'With the MPK or the keyboard above.',
+  'Con tu teclado MIDI o con el de arriba.': 'With your MIDI keyboard or the one above.',
   'Empieza por los fundamentos': 'Start with the fundamentals',
   'El módulo 0 te enseña a leer el sonido.': 'Module 0 teaches you to read sound.',
   Ir: 'Go',
@@ -80,19 +80,19 @@ export const EN: Record<string, string> = {
   'Ningún parámetro cambia a ciegas: cada gesto mueve una gráfica en tiempo real.':
     'No parameter changes blindly: every gesture moves a graph in real time.',
   Toca: 'Play',
-  'Con tu Akai MPK Mini MK3 por USB MIDI —velocidad, pitch bend, mod wheel, sustain y ocho knobs— o con el teclado virtual.':
-    'With your Akai MPK Mini MK3 over USB MIDI —velocity, pitch bend, mod wheel, sustain and eight knobs— or with the virtual keyboard.',
+  'Con tu teclado por USB MIDI —velocidad, pitch bend, mod wheel, sustain y ocho knobs— o con el teclado virtual.':
+    'With your keyboard over USB MIDI —velocity, pitch bend, mod wheel, sustain and eight knobs— or with the virtual keyboard.',
   Modela: 'Shape',
   'Osciladores, filtro, envolventes, LFO, FM y efectos. Cada módulo añade una pieza y te explica qué hace.':
     'Oscillators, filter, envelopes, LFO, FM and effects. Each module adds one piece and explains what it does.',
   Comprueba: 'Check',
   'Retos con validación en vivo y ejercicios de «replica el sonido» que comparan tu timbre con el objetivo.':
     'Challenges with live validation and “sound-match” exercises that compare your timbre with the target.',
-  'Hecho para tu Akai MPK Mini MK3': 'Made for your Akai MPK Mini MK3',
-  'Los ocho knobs llegan mapeados a los parámetros que más vas a usar. El joystick maneja el pitch bend y el vibrato; el sustain, el pedal. Y si quieres otra cosa, reasignas cualquier control con MIDI Learn.':
-    'The eight knobs come mapped to the parameters you will use most. The joystick handles pitch bend and vibrato; the sustain pedal, sustain. And if you want something else, reassign any control with MIDI Learn.',
+  'Hecho para tu teclado MIDI': 'Made for your MIDI keyboard',
+  'Los ocho knobs llegan mapeados a los parámetros que más vas a usar. El joystick maneja el pitch bend y el vibrato; el sustain, el pedal. Funciona sin configurar con el Akai MPK Mini MK3 y el Novation Launchkey Mini; con cualquier otro teclado asignas los controles con MIDI Learn.':
+    'The eight knobs come mapped to the parameters you will use most. The joystick handles pitch bend and vibrato; the sustain pedal, sustain. Works out of the box with the Akai MPK Mini MK3 and the Novation Launchkey Mini; with any other keyboard you assign controls via MIDI Learn.',
   'Reintentar conexión': 'Retry connection',
-  'Conectar mi MPK': 'Connect my MPK',
+  'Conectar mi teclado': 'Connect my keyboard',
   'Tu navegador no tiene Web MIDI. Usa Chrome o Edge; mientras tanto, el teclado virtual funciona igual.':
     'Your browser has no Web MIDI. Use Chrome or Edge; meanwhile the virtual keyboard works the same.',
   'Pitch bend · Mod wheel (vibrato)': 'Pitch bend · Mod wheel (vibrato)',
@@ -166,8 +166,21 @@ export const EN: Record<string, string> = {
   'Respuesta del filtro: qué frecuencias deja pasar.': 'Filter response: which frequencies pass through.',
   'ADSR: cómo evoluciona la amplitud (y el filtro).': 'ADSR: how amplitude (and the filter) evolves over time.',
   'Tu laboratorio': 'Your laboratory',
-  'MPK conectado': 'MPK connected',
+  'MIDI conectado': 'MIDI connected',
   Estado: 'Status',
+  'creada por': 'created by',
+  "Perfil cargado: {name}": "Profile loaded: {name}",
+  "Teclado MIDI listo: {name}": "MIDI keyboard ready: {name}",
+  "Asignado: {control} → {target}": "Assigned: {control} → {target}",
+  "Mueve un knob de tu teclado (o envía un CC) para controlar «{target}».": "Move a knob on your keyboard (or send a CC) to control “{target}”.",
+  "MIDI permitido, pero no hay dispositivos conectados. Conecta tu teclado por USB y vuelve a intentarlo.": "MIDI allowed, but no devices are connected. Plug your keyboard in via USB and try again.",
+  "Genérico (MIDI Learn)": "Generic (MIDI Learn)",
+  "Perfil del teclado": "Keyboard profile",
+  "Elige tu teclado para cargar su mapeo de fábrica. Si no está en la lista, usa «Genérico» y asigna cada control con MIDI Learn.": "Pick your keyboard to load its factory mapping. If it is not listed, use “Generic” and assign each control with MIDI Learn.",
+  "Sin controles asignados todavía.": "No controls assigned yet.",
+  'iniciando motor de audio': 'starting audio engine',
+  'cargando módulos del curso': 'loading course modules',
+  'buscando teclado MIDI': 'looking for MIDI keyboard',
   'Teclado virtual': 'Virtual keyboard',
   'Bajar una octava': 'Octave down',
   'Subir una octava': 'Octave up',
@@ -237,8 +250,8 @@ export const EN: Record<string, string> = {
   'Frecuencia de muestreo': 'Sample rate',
   'Voces máximas': 'Max voices',
   'Estado del contexto': 'Context state',
-  'Conecta tu Akai MPK Mini MK3 por USB. Sonoforge lee notas, velocidad, pitch bend, mod wheel (CC 1), sustain (CC 64) y los ocho knobs (CC 70–77).':
-    'Connect your Akai MPK Mini MK3 via USB. Sonoforge reads notes, velocity, pitch bend, mod wheel (CC 1), sustain (CC 64) and the eight knobs (CC 70–77).',
+  'Conecta tu teclado MIDI por USB. Sonoforge lee notas, velocidad, pitch bend, mod wheel (CC 1), sustain (CC 64) y los knobs (CC) que asignes.':
+    'Connect your MIDI keyboard via USB. Sonoforge reads notes, velocity, pitch bend, mod wheel (CC 1), sustain (CC 64) and the knobs (CC) you assign.',
   'Conectado y escuchando.': 'Connected and listening.',
   'Permiso concedido, pero no hay dispositivos conectados.': 'Permission granted, but no devices are connected.',
   'Aún no has conectado el teclado.': 'You have not connected the keyboard yet.',
@@ -248,8 +261,8 @@ export const EN: Record<string, string> = {
   Detectados: 'Detected',
   'Sin mensajes todavía': 'No messages yet',
   'Mapeo de controles': 'Control mapping',
-  'Esperando un CC del MPK… mueve el knob que quieras asignar a {target}.':
-    'Waiting for a CC from the MPK… move the knob you want to assign to {target}.',
+  'Esperando un CC de tu teclado… mueve el knob que quieras asignar a {target}.':
+    'Waiting for a CC from your keyboard… move the knob you want to assign to {target}.',
   Olvidar: 'Forget',
   'Parámetro a asignar': 'Parameter to assign',
   'Asignar con MIDI Learn': 'Assign via MIDI Learn',
@@ -399,7 +412,7 @@ export const EN: Record<string, string> = {
   "Riser": "Riser",
   "Ruido con filtro que se abre y ataque largo: la subida antes del drop.": "Noise with an opening filter and a long attack: the build before the drop.",
   "Primera nota": "First note",
-  "Toca tu primera nota, con el MPK o con el teclado virtual.": "Play your first note, with the MPK or the virtual keyboard.",
+  "Toca tu primera nota, con tu teclado MIDI o con el teclado virtual.": "Play your first note, with your MIDI keyboard or the virtual keyboard.",
   "Primer paso": "First step",
   "Completa tu primera lección.": "Complete your first lesson.",
   "Fundamentos": "Fundamentals",

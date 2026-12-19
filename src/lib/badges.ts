@@ -18,7 +18,7 @@ export const BADGES: BadgeDef[] = [
   {
     id: 'first-note',
     label: 'Primera nota',
-    description: 'Toca tu primera nota, con el MPK o con el teclado virtual.'
+    description: 'Toca tu primera nota, con tu teclado MIDI o con el teclado virtual.'
   },
   {
     id: 'first-lesson',

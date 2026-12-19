@@ -1,7 +1,5 @@
 <script lang="ts">
-  import Check from 'lucide-svelte/icons/check';
-import Lightbulb from 'lucide-svelte/icons/lightbulb';
-import Target from 'lucide-svelte/icons/target';
+  import Ico from './Ico.svelte';
   import type { ChallengeBlock } from '../content/types';
   import { goalMet } from '../content/goals';
   import { synth } from '../stores/synth.svelte';
@@ -30,9 +28,9 @@ import Target from 'lucide-svelte/icons/target';
 
 <div class="challenge" class:met={achieved}>
   <div class="ch-head">
-    <span class="ch-tag"><Target size={14} strokeWidth={2.2} /> {tr('Reto')}</span>
+    <span class="ch-tag"><Ico n="target" size={14} /> {tr('Reto')}</span>
     {#if achieved}
-      <span class="chip chip-ok"><Check size={13} strokeWidth={2.5} /> {tr('Conseguido')}</span>
+      <span class="chip chip-ok"><Ico n="check" size={13} /> {tr('Conseguido')}</span>
     {:else}
       <span class="chip">{tr('En curso')}</span>
     {/if}
@@ -51,7 +49,7 @@ import Target from 'lucide-svelte/icons/target';
 
   {#if block.hint}
     <details class="ch-hint">
-      <summary><Lightbulb size={14} /> {tr('Pista')}</summary>
+      <summary><Ico n="bulb" size={14} /> {tr('Pista')}</summary>
       <p><Md text={block.hint} /></p>
     </details>
   {/if}

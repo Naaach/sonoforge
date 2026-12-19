@@ -1,13 +1,6 @@
 <script lang="ts">
+  import Ico from './lib/components/Ico.svelte';
   import { onMount } from 'svelte';
-  import House from 'lucide-svelte/icons/house';
-import BookOpen from 'lucide-svelte/icons/book-open';
-import AudioWaveform from 'lucide-svelte/icons/audio-waveform';
-import ChartColumn from 'lucide-svelte/icons/chart-column';
-import SlidersHorizontal from 'lucide-svelte/icons/sliders-horizontal';
-import Sun from 'lucide-svelte/icons/sun';
-import Moon from 'lucide-svelte/icons/moon';
-import Volume2 from 'lucide-svelte/icons/volume-2';
   import { nav, type ViewName } from './lib/stores/nav.svelte';
   import { settings } from './lib/stores/settings.svelte';
   import { midi } from './lib/stores/midi.svelte';
@@ -23,13 +16,14 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
   import ProgressView from './views/ProgressView.svelte';
   import SettingsView from './views/SettingsView.svelte';
   import Toasts from './lib/components/Toasts.svelte';
+  import Boot from './lib/components/Boot.svelte';
 
-  const items: { view: ViewName; label: string; icon: typeof House }[] = [
-    { view: 'home', label: 'Inicio', icon: House },
-    { view: 'learn', label: 'Curso', icon: BookOpen },
-    { view: 'sandbox', label: 'Laboratorio', icon: AudioWaveform },
-    { view: 'progress', label: 'Progreso', icon: ChartColumn },
-    { view: 'settings', label: 'Ajustes', icon: SlidersHorizontal }
+  const items: { view: ViewName; label: string }[] = [
+    { view: 'home', label: 'Inicio' },
+    { view: 'learn', label: 'Curso' },
+    { view: 'sandbox', label: 'Laboratorio' },
+    { view: 'progress', label: 'Progreso' },
+    { view: 'settings', label: 'Ajustes' }
   ];
 
   function hrefFor(view: ViewName): string {
@@ -70,9 +64,9 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
     if (midi.status === 'granted') {
       return midi.inputs.some((i) => i.connected)
         ? tr('Conectado · listo para tocar')
-        : tr('Conecta el MPK por USB y actualiza.');
+        : tr('Conecta el teclado por USB y actualiza.');
     }
-    return tr('Conecta tu Akai MPK Mini MK3.');
+    return tr('Conecta tu teclado MIDI.');
   });
 
   onMount(() => {
@@ -132,7 +126,6 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
 
     <nav class="nav" aria-label={tr('Principal')}>
       {#each items as item (item.view)}
-        {@const Icon = item.icon}
         <a
           class="nav-item"
           class:active={nav.view === item.view}
@@ -140,7 +133,6 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
           aria-label={tr(item.label)}
           aria-current={nav.view === item.view ? 'page' : undefined}
         >
-          <Icon size={17} strokeWidth={1.9} />
           <span>{tr(item.label)}</span>
         </a>
       {/each}
@@ -179,7 +171,7 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
           <span class="chip chip-ok audio-chip"><span class="audio-dot"></span> {tr('Audio activo')}</span>
         {:else}
           <button class="btn btn-secondary btn-sm" onclick={activateAudio}>
-            <Volume2 size={14} /> {tr('Activar audio')}
+            <Ico n="volume" size={14} /> {tr('Activar audio')}
           </button>
         {/if}
         <div class="lang-switch" role="group" aria-label={tr('Idioma')}>
@@ -203,9 +195,9 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
           onclick={() => settings.toggle()}
         >
           {#if settings.theme === 'light'}
-            <Moon size={17} />
+            <Ico n="moon" size={17} />
           {:else}
-            <Sun size={17} />
+            <Ico n="sun" size={17} />
           {/if}
         </button>
       </div>
@@ -231,10 +223,12 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
       <span class="sb-seg">midi <b class:on={midi.connected}>{midi.connected ? 'on' : 'off'}</b></span>
       <span class="sb-seg">{locale.locale}</span>
       <span class="sb-seg sb-grow">{trf('{done} de {total} lecciones completadas', { done: progress.completed.length, total: TOTAL_LESSONS })}</span>
+      <a class="sb-seg sb-credit" href="https://nachodiaz.es" target="_blank" rel="noopener noreferrer">{tr('creada por')} nachodiaz.es</a>
     </footer>
   </div>
 </div>
 
+<Boot />
 <Toasts />
 
 <style>

@@ -1,9 +1,5 @@
 <script lang="ts">
-  import ArrowLeft from 'lucide-svelte/icons/arrow-left';
-import ArrowRight from 'lucide-svelte/icons/arrow-right';
-import Check from 'lucide-svelte/icons/check';
-import Clock from 'lucide-svelte/icons/clock';
-import ExternalLink from 'lucide-svelte/icons/external-link';
+  import Ico from '../lib/components/Ico.svelte';
   import type { LessonRef } from '../lib/content/course';
   import { nextLessonIn, prevLessonIn } from '../lib/content/course';
   import { locale } from '../lib/stores/locale.svelte';
@@ -70,10 +66,10 @@ import ExternalLink from 'lucide-svelte/icons/external-link';
 
 <div class="lesson-view">
   <div class="lesson-top">
-    <a class="back-link" href="#/curso"><ArrowLeft size={15} /> {tr('Curso')}</a>
+    <a class="back-link" href="#/curso"><Ico n="left" size={15} /> {tr('Curso')}</a>
     <div class="lesson-meta">
       <span class="chip chip-accent">{tr('Módulo')} {module.n} · {module.title}</span>
-      <span class="meta"><Clock size={13} /> {lesson.minutes} min</span>
+      <span class="meta"><Ico n="clock" size={13} /> {lesson.minutes} min</span>
       <span class="meta">{trf('Lección {n} de {total}', { n: entry.lessonIndex + 1, total: module.lessons.length })}</span>
     </div>
   </div>
@@ -100,7 +96,7 @@ import ExternalLink from 'lucide-svelte/icons/external-link';
                   <a class="source-link" href={s.url} target="_blank" rel="noopener noreferrer">
                     {s.author} · {s.title}
                     {#if s.year}<span class="mono">({s.year})</span>{/if}
-                    <ExternalLink size={12} />
+                    <Ico n="link" size={12} />
                   </a>
                 {:else}
                   <span class="source-link">
@@ -119,21 +115,21 @@ import ExternalLink from 'lucide-svelte/icons/external-link';
         <div class="foot-left">
           {#if prev}
             <a class="btn btn-ghost btn-sm prev-link" href={`#/curso/${prev.lesson.id}`}>
-              <ArrowLeft size={15} /> {tr('Anterior')}
+              <Ico n="left" size={15} /> {tr('Anterior')}
             </a>
           {/if}
         </div>
         <div class="foot-right">
           {#if completed}
-            <span class="chip chip-ok"><Check size={14} strokeWidth={2.5} /> {tr('Lección completada')}</span>
+            <span class="chip chip-ok"><Ico n="check" size={14} /> {tr('Lección completada')}</span>
           {:else}
             <button class="btn btn-primary" onclick={complete} disabled={!allQuizDone}>
-              <Check size={16} /> {tr('Completar lección')}
+              <Ico n="check" size={16} /> {tr('Completar lección')}
             </button>
           {/if}
           {#if next}
             <a class="btn btn-secondary" href={`#/curso/${next.lesson.id}`}>
-              {tr('Siguiente lección')} <ArrowRight size={15} />
+              {tr('Siguiente lección')} <Ico n="right" size={15} />
             </a>
           {/if}
         </div>

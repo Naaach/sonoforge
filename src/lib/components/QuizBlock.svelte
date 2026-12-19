@@ -1,6 +1,5 @@
 <script lang="ts">
-  import Check from 'lucide-svelte/icons/check';
-import X from 'lucide-svelte/icons/x';
+  import Ico from './Ico.svelte';
   import type { QuizBlock } from '../content/types';
   import { progress } from '../stores/progress.svelte';
   import { tr } from '../i18n';
@@ -28,7 +27,7 @@ import X from 'lucide-svelte/icons/x';
   <div class="quiz-head">
     <span class="quiz-tag">{tr('Comprueba')}</span>
     {#if solved}
-      <span class="chip chip-ok"><Check size={13} strokeWidth={2.5} /> {tr('Correcto')}</span>
+      <span class="chip chip-ok"><Ico n="check" size={13} /> {tr('Correcto')}</span>
     {/if}
   </div>
 
@@ -47,9 +46,9 @@ import X from 'lucide-svelte/icons/x';
         <span class="opt-mark mono">{String.fromCharCode(65 + i)}</span>
         <span class="opt-text">{opt}</span>
         {#if solved && chosen === i}
-          <Check size={16} strokeWidth={2.4} />
+          <Ico n="check" size={16} />
         {:else if chosen === i && !isCorrect}
-          <X size={16} strokeWidth={2.4} />
+          <Ico n="x" size={16} />
         {/if}
       </button>
     {/each}

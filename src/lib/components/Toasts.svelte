@@ -1,7 +1,5 @@
 <script lang="ts">
-  import Check from 'lucide-svelte/icons/check';
-import Info from 'lucide-svelte/icons/info';
-import X from 'lucide-svelte/icons/x';
+  import Ico from './Ico.svelte';
   import { toasts } from '../stores/ui.svelte';
   import { tr } from '../i18n';
 </script>
@@ -11,14 +9,14 @@ import X from 'lucide-svelte/icons/x';
     <div class="toast toast-{t.tone}" role="status">
       <span class="toast-ico">
         {#if t.tone === 'ok'}
-          <Check size={15} strokeWidth={2.4} />
+          <Ico n="check" size={15} />
         {:else}
-          <Info size={15} strokeWidth={2.4} />
+          <Ico n="info" size={15} />
         {/if}
       </span>
       <span class="toast-text">{t.text}</span>
       <button class="toast-close" aria-label={tr('Cerrar aviso')} onclick={() => toasts.dismiss(t.id)}>
-        <X size={13} />
+        <Ico n="x" size={13} />
       </button>
     </div>
   {/each}

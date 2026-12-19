@@ -1,7 +1,5 @@
 <script lang="ts">
-  import Check from 'lucide-svelte/icons/check';
-import Flame from 'lucide-svelte/icons/flame';
-import Target from 'lucide-svelte/icons/target';
+  import Ico from '../lib/components/Ico.svelte';
   import {
     modulesFor,
     TOTAL_LESSONS,
@@ -68,7 +66,7 @@ import Target from 'lucide-svelte/icons/target';
     </div>
 
     <div class="pv-stat">
-      <div class="pv-num pv-streak"><Flame size={20} /> {progress.streak}<span> {tr('días')}</span></div>
+      <div class="pv-num pv-streak"><Ico n="flame" size={20} /> {progress.streak}<span> {tr('días')}</span></div>
       <div class="pv-stat-label">{tr('racha de práctica')}</div>
     </div>
   </section>
@@ -102,7 +100,7 @@ import Target from 'lucide-svelte/icons/target';
         {@const earned = isBadgeEarned(b.id, badgeState)}
         <div class="badge" class:earned>
           <span class="badge-ico">
-            {#if earned}<Check size={16} strokeWidth={2.5} />{:else}<Target size={16} />{/if}
+            {#if earned}<Ico n="check" size={16} />{:else}<Ico n="target" size={16} />{/if}
           </span>
           <div class="badge-text">
             <div class="badge-title">{tr(b.label)}</div>
@@ -191,7 +189,7 @@ import Target from 'lucide-svelte/icons/target';
     gap: 5px;
   }
 
-  .pv-streak :global(svg) {
+  .pv-streak :global(.ico) {
     color: var(--viz-envelope);
   }
 

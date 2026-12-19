@@ -120,3 +120,6 @@ tipo de sistema como display, y motivos de «sinte analógico» de neón sobre n
 - Todo en JetBrains Mono; títulos con marcas de markdown (`#`, `##`), botones `[ así ]`, esquinas `+` en las cajas, barras de progreso de bloques, separadores punteados y cursor parpadeante en la marca.
 - Sin blancos ni negros puros: papel de ceniza `#e6e4da` / tinta `#272a26` (claro) y fósforo suave `#16181a` / `#cfd2c7` (oscuro). Acento verde apagado.
 - Capa estructural en `src/ascii.css` (carga después de `app.css`); la paleta vive en los tokens de `app.css`.
+
+- Iconos: caracteres de texto (`Ico.svelte`), sin SVG ni `lucide-svelte`. Logo en ASCII puro con `#` (`src/lib/ascii-logo.ts`) y pantalla de arranque una vez por sesión (`Boot.svelte`, desactivada con «reducir movimiento»).
+- MIDI: perfiles de controlador (Akai MPK Mini MK3, Novation Launchkey Mini, Genérico) con detección por nombre del dispositivo; MIDI Learn para cualquier otro teclado.

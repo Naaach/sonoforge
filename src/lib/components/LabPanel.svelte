@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Volume2 from 'lucide-svelte/icons/volume-2';
+  import Ico from './Ico.svelte';
   import { noteName } from '../audio/params';
   import { synth } from '../stores/synth.svelte';
   import { toasts } from '../stores/ui.svelte';
@@ -51,11 +51,11 @@
     <div class="lab-title">
       <span class="lab-dot" class:on={synth.audioReady}></span>
       {tr('Tu laboratorio')}
-      {#if midi.connected}<span class="chip chip-ok lab-midi">{tr('MPK conectado')}</span>{/if}
+      {#if midi.connected}<span class="chip chip-ok lab-midi">{tr('MIDI conectado')}</span>{/if}
     </div>
     {#if !synth.audioReady}
       <button class="btn btn-secondary btn-sm" onclick={activateAudio}>
-        <Volume2 size={14} /> {tr('Activar audio')}
+        <Ico n="volume" size={14} /> {tr('Activar audio')}
       </button>
     {/if}
   </header>
