@@ -7,6 +7,7 @@
   import { progress } from '../lib/stores/progress.svelte';
   import { presets } from '../lib/stores/presets.svelte';
   import { toasts } from '../lib/stores/ui.svelte';
+  import { evento } from '../lib/analytics';
   import { locale } from '../lib/stores/locale.svelte';
   import { tr, trf } from '../lib/i18n';
 
@@ -81,6 +82,7 @@
     a.click();
     a.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    evento('progreso-exportado');
     toasts.push(tr('Progreso exportado.'), 'ok');
   }
 
@@ -101,6 +103,7 @@
 
   function resetProgress(): void {
     if (!confirm(tr('¿Seguro que quieres borrar todo tu progreso? Esta acción no se puede deshacer.'))) return;
+    evento('progreso-reiniciado');
     progress.reset();
     toasts.push(tr('Progreso reiniciado.'), 'info');
   }

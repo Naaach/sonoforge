@@ -2,6 +2,7 @@
   import Ico from './Ico.svelte';
   import type { QuizBlock } from '../content/types';
   import { progress } from '../stores/progress.svelte';
+  import { unaVez } from '../analytics';
   import { tr } from '../i18n';
   import Md from './Md.svelte';
 
@@ -20,6 +21,7 @@
     if (solved) return;
     chosen = i;
     if (i === block.answer) progress.answerQuiz(block.id, true);
+    else unaVez(`quiz-fallado:${block.id}`, 'quiz-fallado', { quiz: block.id });
   }
 </script>
 

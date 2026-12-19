@@ -9,6 +9,7 @@
   import { progress } from '../lib/stores/progress.svelte';
   import { synth } from '../lib/stores/synth.svelte';
   import { toasts } from '../lib/stores/ui.svelte';
+  import { unaVez } from '../lib/analytics';
   import BlockView from '../lib/components/BlockView.svelte';
   import LabPanel from '../lib/components/LabPanel.svelte';
 
@@ -34,6 +35,8 @@
     if (appliedId === id) return;
     appliedId = id;
     synth.applyPatch(lesson.patch ?? null);
+    if (!progress.lastLessonId && progress.completed.length === 0) unaVez('curso-empezado', 'curso-empezado');
+    unaVez(`leccion-vista:${id}`, 'leccion-vista', { leccion: id, modulo: module.id });
     progress.setLastLesson(id);
   });
 
@@ -93,7 +96,14 @@
             {#each sources as s (s.id)}
               <li class="source">
                 {#if s.url}
-                  <a class="source-link" href={s.url} target="_blank" rel="noopener noreferrer">
+                  <a
+                    class="source-link"
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-ev="fuente-abierta"
+                    data-ev-fuente={s.id}
+                  >
                     {s.author} · {s.title}
                     {#if s.year}<span class="mono">({s.year})</span>{/if}
                     <Ico n="link" size={12} />

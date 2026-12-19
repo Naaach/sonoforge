@@ -6,6 +6,7 @@
   import { playSamples } from '../audio/preview';
   import type { MatchItem, MatchResult } from '../audio/fft';
   import { synth } from '../stores/synth.svelte';
+  import { evento } from '../analytics';
   import { progress } from '../stores/progress.svelte';
   import { tr, trf } from '../i18n';
   import Md from './Md.svelte';
@@ -17,6 +18,13 @@
   const threshold = $derived(block.threshold ?? 85);
   const best = $derived(progress.matches[block.id] ?? 0);
   const passed = $derived(best >= threshold);
+
+  // Solo cuenta cuando se supera durante la visita, no si ya venía superado de antes.
+  let wasPassed = best >= threshold;
+  $effect(() => {
+    if (passed && !wasPassed) evento('replica-superada', { ejercicio: block.id });
+    wasPassed = passed;
+  });
 
   let result = $state<MatchResult | null>(null);
   let evaluating = $state(false);

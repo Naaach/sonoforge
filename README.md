@@ -10,6 +10,8 @@ Todo corre en el navegador; no hay backend ni cuentas.
 
 ![Inicio de Sonoforge](docs/capturas/inicio.png)
 
+Analítica sin cookies (Umami) y catálogo de eventos: [docs/11-eventos-umami.md](docs/11-eventos-umami.md).
+
 ---
 
 ## Arrancar

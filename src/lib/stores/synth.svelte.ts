@@ -8,6 +8,7 @@ import {
 } from '../audio/params';
 import { SynthEngine } from '../audio/engine';
 import { progress } from './progress.svelte';
+import { unaVez } from '../analytics';
 
 class SynthStore {
   params = $state<SynthParams>(cloneParams(DEFAULT_PARAMS));
@@ -26,6 +27,7 @@ class SynthStore {
       this.analyser = this.engine.analyser;
       this.audioReady = true;
       this.audioError = null;
+      unaVez('audio-activado', 'audio-activado');
     } catch (err) {
       this.audioError = err instanceof Error ? err.message : 'No se pudo iniciar el audio.';
     }
