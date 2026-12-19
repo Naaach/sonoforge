@@ -1,7 +1,6 @@
-import '@fontsource-variable/bricolage-grotesque/index.css';
-import '@fontsource-variable/archivo/index.css';
 import '@fontsource-variable/jetbrains-mono/index.css';
 import './app.css';
+import './ascii.css';
 
 import { mount } from 'svelte';
 import App from './App.svelte';

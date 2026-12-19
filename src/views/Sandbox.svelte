@@ -1,8 +1,5 @@
 <script lang="ts">
-  import RotateCcw from 'lucide-svelte/icons/rotate-ccw';
-  import Save from 'lucide-svelte/icons/save';
-  import Trash2 from 'lucide-svelte/icons/trash-2';
-  import Volume2 from 'lucide-svelte/icons/volume-2';
+  import Ico from '../lib/components/Ico.svelte';
   import { PRESETS, PRESET_BY_ID, presetParams } from '../lib/presets';
   import { noteName } from '../lib/audio/params';
   import { synth } from '../lib/stores/synth.svelte';
@@ -113,11 +110,11 @@
       {#if dirty}
         <span class="chip chip-warn sb-dirty" title={tr('Los parámetros actuales no coinciden con el preset seleccionado')}>{tr('Modificado')}</span>
       {/if}
-      <button class="btn btn-secondary" onclick={openSave}><Save size={15} /> {tr('Guardar')}</button>
-      <button class="btn btn-ghost" onclick={loadInit}><RotateCcw size={15} /> Init</button>
+      <button class="btn btn-secondary" onclick={openSave}><Ico n="save" size={15} /> {tr('Guardar')}</button>
+      <button class="btn btn-ghost" onclick={loadInit}><Ico n="reset" size={15} /> Init</button>
       {#if currentUser}
         <button class="btn-icon" onclick={removeSelected} aria-label={tr('Eliminar preset')} title={tr('Eliminar preset')}>
-          <Trash2 size={16} />
+          <Ico n="trash" size={16} />
         </button>
       {/if}
     </div>
@@ -204,7 +201,7 @@
             <button class="btn btn-ghost btn-sm" onclick={() => shiftOctave(-12)}>{tr('− octava')}</button>
             <button class="btn btn-ghost btn-sm" onclick={() => shiftOctave(12)}>{tr('+ octava')}</button>
             {#if !synth.audioReady}
-              <button class="btn btn-secondary btn-sm" onclick={activateAudio}><Volume2 size={14} /> {tr('Activar audio')}</button>
+              <button class="btn btn-secondary btn-sm" onclick={activateAudio}><Ico n="volume" size={14} /> {tr('Activar audio')}</button>
             {/if}
           </div>
         </div>

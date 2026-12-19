@@ -86,10 +86,10 @@
       ctx.clearRect(0, 0, w, h);
 
       const dark = settings.theme === 'dark';
-      const color = dark ? '#3dd6b5' : '#0a8d80';
-      const gridColor = dark ? 'rgba(237,241,250,0.1)' : 'rgba(14,20,36,0.09)';
-      const axisColor = dark ? '#8b98b0' : '#758096';
-      const cursorColor = dark ? '#f2b55c' : '#c07a00';
+      const color = dark ? '#7cc3cc' : '#3b7d86';
+      const gridColor = dark ? 'rgba(207,210,199,0.11)' : 'rgba(39,42,38,0.12)';
+      const axisColor = dark ? '#8a9085' : '#6f7368';
+      const cursorColor = dark ? '#dcae63' : '#a06a14';
 
       const xOf = (f: number) => (Math.log(f / fMin) / logSpan) * w;
 

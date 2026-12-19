@@ -2,6 +2,7 @@ import { fromNormalized, noteName } from '../audio/params';
 import { SECTIONS } from '../synth-config';
 import { synth } from './synth.svelte';
 import { toasts } from './ui.svelte';
+import { tr, trf } from '../i18n';
 
 const STORE_KEY = 'timbre.midi.v1';
 
@@ -44,28 +45,40 @@ const KNOB_BY_PATH = new Map(KNOBS.map((k) => [k.path, k]));
 
 export const ASSIGNABLE_KNOBS: KnobInfo[] = KNOBS;
 
-/** Mapeo por defecto de los 8 knobs del Akai MPK Mini MK3 (CC 70–77, canal 1). */
-export const DEFAULT_BINDINGS: Record<string, string> = {
-  'cc:70': 'filter.cutoff',
-  'cc:71': 'filter.q',
-  'cc:72': 'ampEnv.attack',
-  'cc:73': 'ampEnv.release',
-  'cc:74': 'filter.envAmount',
-  'cc:75': 'lfo.rate',
-  'cc:76': 'lfo.depth',
-  'cc:77': 'volume'
-};
+const KNOB_TARGETS = [
+  'filter.cutoff',
+  'filter.q',
+  'ampEnv.attack',
+  'ampEnv.release',
+  'filter.envAmount',
+  'lfo.rate',
+  'lfo.depth',
+  'volume'
+];
 
-const CC_LABELS: Record<string, string> = {
-  'cc:70': 'Knob 1',
-  'cc:71': 'Knob 2',
-  'cc:72': 'Knob 3',
-  'cc:73': 'Knob 4',
-  'cc:74': 'Knob 5',
-  'cc:75': 'Knob 6',
-  'cc:76': 'Knob 7',
-  'cc:77': 'Knob 8'
-};
+/** Ocho CC consecutivos → los ocho parámetros más útiles, en este orden. */
+function eightKnobs(firstCc: number): Record<string, string> {
+  return Object.fromEntries(KNOB_TARGETS.map((path, i) => [`cc:${firstCc + i}`, path]));
+}
+
+export interface ControllerProfile {
+  id: string;
+  name: string;
+  /** Patrón para elegir el perfil solo con el nombre del dispositivo. */
+  match?: RegExp;
+  bindings: Record<string, string>;
+}
+
+/** Perfiles de fábrica. "generic" parte vacío: todo se asigna con MIDI Learn. */
+export const PROFILES: ControllerProfile[] = [
+  { id: 'mpk', name: 'Akai MPK Mini MK3', match: /mpk/i, bindings: eightKnobs(70) },
+  { id: 'launchkey', name: 'Novation Launchkey Mini', match: /launchkey/i, bindings: eightKnobs(21) },
+  { id: 'generic', name: 'Genérico (MIDI Learn)', bindings: {} }
+];
+const PROFILE_BY_ID = new Map(PROFILES.map((p) => [p.id, p]));
+
+/** Mapeo por defecto de los 8 knobs del Akai MPK Mini MK3 (CC 70–77, canal 1). */
+export const DEFAULT_BINDINGS: Record<string, string> = PROFILES[0].bindings;
 
 class MidiStore {
   supported = $state(false);
@@ -76,6 +89,9 @@ class MidiStore {
   lastAt = $state(0);
   bindings = $state<Record<string, string>>({ ...DEFAULT_BINDINGS });
   learnTarget = $state<string | null>(null);
+  profile = $state('mpk');
+  /** true si la persona eligió el perfil (así no lo cambiamos al detectar un dispositivo). */
+  profileChosen = $state(false);
 
   private access: NMidiAccess | null = null;
   private attached = new WeakSet<object>();
@@ -96,7 +112,9 @@ class MidiStore {
     try {
       const raw = localStorage.getItem(STORE_KEY);
       if (!raw) return;
-      const data = JSON.parse(raw) as { bindings?: Record<string, string> };
+      const data = JSON.parse(raw) as { bindings?: Record<string, string>; profile?: string; profileChosen?: boolean };
+      if (data.profile && PROFILE_BY_ID.has(data.profile)) this.profile = data.profile;
+      this.profileChosen = data.profileChosen === true;
       if (data.bindings && typeof data.bindings === 'object') {
         const out: Record<string, string> = {};
         for (const [k, v] of Object.entries(data.bindings)) {
@@ -112,7 +130,10 @@ class MidiStore {
   private persistBindings(): void {
     if (typeof localStorage === 'undefined') return;
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ bindings: this.bindings }));
+      localStorage.setItem(
+        STORE_KEY,
+        JSON.stringify({ bindings: this.bindings, profile: this.profile, profileChosen: this.profileChosen })
+      );
     } catch {
       /* ignore */
     }
@@ -146,9 +167,9 @@ class MidiStore {
       this.attachInputs(access);
       this.refresh();
       if (this.inputs.length === 0) {
-        toasts.push('MIDI permitido, pero no hay dispositivos conectados. Conecta tu MPK por USB y vuelve a intentarlo.', 'warn');
+        toasts.push(tr('MIDI permitido, pero no hay dispositivos conectados. Conecta tu teclado por USB y vuelve a intentarlo.'), 'warn');
       } else {
-        toasts.push(`Teclado MIDI listo: ${this.inputs[0].name}`, 'ok');
+        toasts.push(trf('Teclado MIDI listo: {name}', { name: this.inputs[0].name }), 'ok');
       }
     } catch (err) {
       this.status = 'denied';
@@ -178,6 +199,34 @@ class MidiStore {
       });
     });
     this.inputs = list;
+    this.autoProfile();
+  }
+
+  /** Si nadie eligió perfil, lo deducimos del nombre del primer dispositivo conectado. */
+  private autoProfile(): void {
+    if (this.profileChosen) return;
+    const name = this.inputs.find((i) => i.connected)?.name;
+    if (!name) return;
+    const hit = PROFILES.find((p) => p.match?.test(name));
+    if (hit && hit.id !== this.profile) this.setProfile(hit.id, false);
+  }
+
+  setProfile(id: string, chosen = true): void {
+    const p = PROFILE_BY_ID.get(id);
+    if (!p) return;
+    this.profile = id;
+    this.profileChosen = chosen;
+    this.bindings = { ...p.bindings };
+    this.learnTarget = null;
+    this.persistBindings();
+    if (chosen) toasts.push(trf('Perfil cargado: {name}', { name: tr(p.name) }), 'ok');
+  }
+
+  /** Nombre corto de un control: «Knob n» si es de la fila de ocho del perfil, si no «CC n». */
+  labelForKey(key: string): string {
+    const keys = Object.keys(PROFILE_BY_ID.get(this.profile)?.bindings ?? {});
+    const i = keys.indexOf(key);
+    return i >= 0 ? `Knob ${i + 1}` : `CC ${key.slice(3)}`;
   }
 
   private handleMessage(ev: NMidiMessageEvent): void {
@@ -251,13 +300,13 @@ class MidiStore {
     this.learnTarget = null;
     this.persistBindings();
     const knob = KNOB_BY_PATH.get(path);
-    toasts.push(`Asignado: ${CC_LABELS[key] ?? 'CC ' + key.slice(3)} → ${knob?.label ?? path}`, 'ok');
+    toasts.push(trf('Asignado: {control} → {target}', { control: this.labelForKey(key), target: tr(knob?.label ?? path) }), 'ok');
   }
 
   startLearn(path: string): void {
     this.learnTarget = path;
     const knob = KNOB_BY_PATH.get(path);
-    toasts.push(`Mueve un knob del MPK (o envía un CC) para controlar «${knob?.label ?? path}».`, 'info');
+    toasts.push(trf('Mueve un knob de tu teclado (o envía un CC) para controlar «{target}».', { target: tr(knob?.label ?? path) }), 'info');
   }
 
   cancelLearn(): void {
@@ -274,7 +323,7 @@ class MidiStore {
   }
 
   resetBindings(): void {
-    this.bindings = { ...DEFAULT_BINDINGS };
+    this.bindings = { ...(PROFILE_BY_ID.get(this.profile)?.bindings ?? {}) };
     this.persistBindings();
   }
 

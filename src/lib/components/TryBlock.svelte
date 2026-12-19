@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Play from 'lucide-svelte/icons/play';
+  import Ico from './Ico.svelte';
   import type { TryBlock } from '../content/types';
   import { DEFAULT_PARAMS, mergeParams } from '../audio/params';
   import { synth } from '../stores/synth.svelte';
@@ -22,7 +22,7 @@
 <div class="try">
   <p class="try-text"><Md text={block.md} /></p>
   <button class="btn btn-secondary btn-sm" onclick={play} disabled={busy}>
-    <Play size={14} />
+    <Ico n="play" size={14} />
     {busy ? tr('Sonando…') : (block.title ?? tr('Cargar y escuchar'))}
   </button>
 </div>

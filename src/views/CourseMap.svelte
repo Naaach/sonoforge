@@ -1,8 +1,5 @@
 <script lang="ts">
-  import ArrowRight from 'lucide-svelte/icons/arrow-right';
-import Check from 'lucide-svelte/icons/check';
-import ChevronDown from 'lucide-svelte/icons/chevron-down';
-import Clock from 'lucide-svelte/icons/clock';
+  import Ico from '../lib/components/Ico.svelte';
   import { modulesFor, lessonRefsFor, TOTAL_LESSONS, TOTAL_MINUTES, findLessonIn } from '../lib/content/course';
   import { locale } from '../lib/stores/locale.svelte';
   import { tr, trf } from '../lib/i18n';
@@ -49,7 +46,7 @@ import Clock from 'lucide-svelte/icons/clock';
         <span class="dim">{trf('Aproximadamente {min} min de lectura y práctica guiada.', { min: TOTAL_MINUTES })}</span>
         <a class="btn btn-primary" href={`#/curso/${nextRef.lesson.id}`}>
           {doneCount > 0 ? tr('Continuar') : tr('Empezar')} · {nextRef.lesson.title}
-          <ArrowRight size={15} />
+          <Ico n="right" size={15} />
         </a>
       </div>
     </div>
@@ -69,7 +66,7 @@ import Clock from 'lucide-svelte/icons/clock';
           <span class="cm-mmeta">
             <span class="chip chip-line cm-level">{tr(LEVEL_LABELS[mod.level])}</span>
             <span class="mono dim cm-count">{modDone}/{mod.lessons.length}</span>
-            <span class="cm-chev" class:open={isOpen}><ChevronDown size={18} /></span>
+            <span class="cm-chev" class:open={isOpen}><Ico n="down" size={18} /></span>
           </span>
         </button>
 
@@ -86,10 +83,10 @@ import Clock from 'lucide-svelte/icons/clock';
               <li>
                 <a class="cm-lesson" class:done={ldone} href={`#/curso/${l.id}`}>
                   <span class="cl-status">
-                    {#if ldone}<Check size={15} strokeWidth={2.5} />{:else}<span class="mono">{i + 1}</span>{/if}
+                    {#if ldone}<Ico n="check" size={15} />{:else}<span class="mono">{i + 1}</span>{/if}
                   </span>
                   <span class="cl-title">{l.title}</span>
-                  <span class="cl-min mono"><Clock size={12} /> {l.minutes} min</span>
+                  <span class="cl-min mono"><Ico n="clock" size={12} /> {l.minutes} min</span>
                 </a>
               </li>
             {/each}

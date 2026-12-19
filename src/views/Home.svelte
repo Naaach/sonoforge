@@ -1,15 +1,14 @@
 <script lang="ts">
-  import ArrowRight from 'lucide-svelte/icons/arrow-right';
-import Check from 'lucide-svelte/icons/check';
-import Usb from 'lucide-svelte/icons/usb';
+  import Ico from '../lib/components/Ico.svelte';
   import { modulesFor, lessonRefsFor, TOTAL_LESSONS, findLessonIn } from '../lib/content/course';
   import { locale } from '../lib/stores/locale.svelte';
+  import { LOGO } from '../lib/ascii-logo';
   import { tr, trf } from '../lib/i18n';
   import { LEVEL_LABELS } from '../lib/content/types';
   import { progress } from '../lib/stores/progress.svelte';
   import { midi } from '../lib/stores/midi.svelte';
   import { synth } from '../lib/stores/synth.svelte';
-  import { ASSIGNABLE_KNOBS, DEFAULT_BINDINGS } from '../lib/stores/midi.svelte';
+  import { ASSIGNABLE_KNOBS } from '../lib/stores/midi.svelte';
   import Oscilloscope from '../lib/components/Oscilloscope.svelte';
   import Piano from '../lib/components/Piano.svelte';
 
@@ -27,11 +26,14 @@ import Usb from 'lucide-svelte/icons/usb';
     return LESSON_REFS.find((r) => !progress.completed.includes(r.lesson.id)) ?? LESSON_REFS[0];
   });
 
-  const KNOB_ROWS = $derived(Object.entries(DEFAULT_BINDINGS).map(([key, path]) => {
-    const n = Number(key.split(':')[1]) - 69;
-    const knob = ASSIGNABLE_KNOBS.find((k) => k.path === path);
-    return { label: `Knob ${n}`, cc: key.split(':')[1], target: tr(knob?.label ?? path) };
-  }));
+  const KNOB_ROWS = $derived(
+    Object.entries(midi.bindings)
+      .map(([key, path]) => {
+        const knob = ASSIGNABLE_KNOBS.find((k) => k.path === path);
+        return { label: midi.labelForKey(key), cc: key.split(':')[1], target: tr(knob?.label ?? path) };
+      })
+      .sort((a, b) => Number(a.cc) - Number(b.cc))
+  );
 
   async function connectMidi(): Promise<void> {
     await midi.enable();
@@ -41,14 +43,15 @@ import Usb from 'lucide-svelte/icons/usb';
 <div class="home">
   <section class="hero">
     <div class="hero-copy">
+      <pre class="ascii-logo" aria-hidden="true">{LOGO}</pre>
       <h1 class="hero-title">{tr('El sonido se entiende cuando lo ves.')}</h1>
       <p class="hero-sub">
-        {tr('Un laboratorio de síntesis en tu navegador. Conecta tu Akai MPK Mini MK3 y aprende construyendo: del primer oscilador a tu propio kit de sonidos.')}
+        {tr('Un laboratorio de síntesis en tu navegador. Conecta tu teclado MIDI y aprende construyendo: del primer oscilador a tu propio kit de sonidos.')}
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary btn-lg" href={`#/curso/${continueLesson.lesson.id}`}>
           {completedCount > 0 ? tr('Seguir aprendiendo') : tr('Empezar el curso')}
-          <ArrowRight size={17} />
+          <Ico n="right" size={17} />
         </a>
         <a class="btn btn-secondary btn-lg" href="#/laboratorio">{tr('Abrir laboratorio')}</a>
       </div>
@@ -82,11 +85,11 @@ import Usb from 'lucide-svelte/icons/usb';
       <div class="onboard-step">
         <span class="on-num mono">1</span>
         <div class="on-text">
-          <strong>{tr('Conecta tu MPK')}</strong>
+          <strong>{tr('Conecta tu teclado')}</strong>
           <p>{tr('Por USB. La app lo detecta solo.')}</p>
         </div>
         {#if midi.connected}
-          <span class="chip chip-ok"><Check size={13} /> {tr('Listo')}</span>
+          <span class="chip chip-ok"><Ico n="check" size={13} /> {tr('Listo')}</span>
         {:else}
           <button class="btn btn-secondary btn-sm" onclick={connectMidi} disabled={midi.status === 'requesting' || midi.status === 'unsupported'}>
             {midi.status === 'requesting' ? tr('Pidiendo permiso…') : tr('Conectar')}
@@ -95,11 +98,11 @@ import Usb from 'lucide-svelte/icons/usb';
       </div>
       <div class="onboard-step">
         <span class="on-num mono" class:done={progress.notesPlayed > 0}>
-          {#if progress.notesPlayed > 0}<Check size={14} strokeWidth={2.5} />{:else}2{/if}
+          {#if progress.notesPlayed > 0}<Ico n="check" size={14} />{:else}2{/if}
         </span>
         <div class="on-text">
           <strong>{tr('Toca una nota')}</strong>
-          <p>{tr('Con el MPK o con el teclado de arriba.')}</p>
+          <p>{tr('Con tu teclado MIDI o con el de arriba.')}</p>
         </div>
       </div>
       <div class="onboard-step">
@@ -108,7 +111,7 @@ import Usb from 'lucide-svelte/icons/usb';
           <strong>{tr('Empieza por los fundamentos')}</strong>
           <p>{tr('El módulo 0 te enseña a leer el sonido.')}</p>
         </div>
-        <a class="btn btn-secondary btn-sm" href="#/curso/m00-l1">{tr('Ir')} <ArrowRight size={14} /></a>
+        <a class="btn btn-secondary btn-sm" href="#/curso/m00-l1">{tr('Ir')} <Ico n="right" size={14} /></a>
       </div>
     </section>
   {/if}
@@ -119,7 +122,7 @@ import Usb from 'lucide-svelte/icons/usb';
         <h2>{tr('De cero a diseñar sonidos')}</h2>
         <p>{tr('Un recorrido de catorce módulos. Primero entiendes, luego tocas, luego compruebas.')}</p>
       </div>
-      <a class="head-link" href="#/curso">{tr('Ver el curso completo')} <ArrowRight size={15} /></a>
+      <a class="head-link" href="#/curso">{tr('Ver el curso completo')} <Ico n="right" size={15} /></a>
     </div>
 
     <div class="modules">
@@ -136,7 +139,7 @@ import Usb from 'lucide-svelte/icons/usb';
             <span class="chip chip-line">{tr(LEVEL_LABELS[mod.level])}</span>
             <span class="mod-count mono">{done}/{mod.lessons.length}</span>
           </span>
-          <span class="mod-arrow"><ArrowRight size={16} /></span>
+          <span class="mod-arrow"><Ico n="right" size={16} /></span>
         </a>
       {/each}
     </div>
@@ -152,7 +155,7 @@ import Usb from 'lucide-svelte/icons/usb';
         <span class="mnum mono">01</span>
         <h3>{tr('Toca')}</h3>
         <p>
-          {tr('Con tu Akai MPK Mini MK3 por USB MIDI —velocidad, pitch bend, mod wheel, sustain y ocho knobs— o con el teclado virtual.')}
+          {tr('Con tu teclado por USB MIDI —velocidad, pitch bend, mod wheel, sustain y ocho knobs— o con el teclado virtual.')}
         </p>
       </div>
       <div class="method-item">
@@ -174,22 +177,22 @@ import Usb from 'lucide-svelte/icons/usb';
 
   <section class="akai">
     <div class="akai-copy">
-      <h2>{tr('Hecho para tu Akai MPK Mini MK3')}</h2>
+      <h2>{tr('Hecho para tu teclado MIDI')}</h2>
       <p>
-        {tr('Los ocho knobs llegan mapeados a los parámetros que más vas a usar. El joystick maneja el pitch bend y el vibrato; el sustain, el pedal. Y si quieres otra cosa, reasignas cualquier control con MIDI Learn.')}
+        {tr('Los ocho knobs llegan mapeados a los parámetros que más vas a usar. El joystick maneja el pitch bend y el vibrato; el sustain, el pedal. Funciona sin configurar con el Akai MPK Mini MK3 y el Novation Launchkey Mini; con cualquier otro teclado asignas los controles con MIDI Learn.')}
       </p>
       <div class="akai-actions">
         {#if midi.connected}
-          <span class="chip chip-ok"><Check size={13} /> {midi.deviceName}</span>
+          <span class="chip chip-ok"><Ico n="check" size={13} /> {midi.deviceName}</span>
           <a class="btn btn-secondary btn-sm" href="#/ajustes">{tr('Configurar MIDI')}</a>
         {:else}
           <button class="btn btn-primary" onclick={connectMidi} disabled={midi.status === 'requesting' || midi.status === 'unsupported'}>
-            <Usb size={15} />
+            <Ico n="usb" size={15} />
             {midi.status === 'requesting'
               ? tr('Pidiendo permiso…')
               : midi.status === 'denied'
                 ? tr('Reintentar conexión')
-                : tr('Conectar mi MPK')}
+                : tr('Conectar mi teclado')}
           </button>
           {#if midi.status === 'unsupported'}
             <span class="akai-warn">
@@ -208,6 +211,9 @@ import Usb from 'lucide-svelte/icons/usb';
           <span class="map-dst">{row.target}</span>
         </div>
       {/each}
+      {#if KNOB_ROWS.length === 0}
+        <div class="map-row"><span class="map-ctl dim">{tr('Sin controles asignados todavía.')}</span></div>
+      {/if}
       <div class="map-row map-extra">
         <span class="map-ctl">Joystick</span>
         <span class="map-arrow">→</span>
@@ -244,7 +250,7 @@ import Usb from 'lucide-svelte/icons/usb';
   }
 
   .hero-title {
-    font-size: clamp(46px, 6.3vw, 86px);
+    font-size: clamp(34px, 4.4vw, 60px);
     line-height: 0.96;
     letter-spacing: -0.035em;
     font-weight: 600;

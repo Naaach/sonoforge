@@ -1,12 +1,7 @@
 <script lang="ts">
-  import Check from 'lucide-svelte/icons/check';
-import Download from 'lucide-svelte/icons/download';
-import RotateCcw from 'lucide-svelte/icons/rotate-ccw';
-import Upload from 'lucide-svelte/icons/upload';
-import Usb from 'lucide-svelte/icons/usb';
-import Volume2 from 'lucide-svelte/icons/volume-2';
+  import Ico from '../lib/components/Ico.svelte';
   import { SECTIONS } from '../lib/synth-config';
-  import { midi } from '../lib/stores/midi.svelte';
+  import { midi, PROFILES } from '../lib/stores/midi.svelte';
   import { synth } from '../lib/stores/synth.svelte';
   import { settings } from '../lib/stores/settings.svelte';
   import { progress } from '../lib/stores/progress.svelte';
@@ -30,7 +25,7 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
       .map(([key, path]) => {
         const cc = Number(key.split(':')[1]);
         const opt = knobOptions.find((o) => o.path === path);
-        const kn = cc >= 70 && cc <= 77 ? `Knob ${cc - 69}` : `CC ${cc}`;
+        const kn = midi.labelForKey(key);
         return { key, cc, kn, target: opt?.label ?? path, path };
       })
       .sort((a, b) => a.cc - b.cc)
@@ -183,8 +178,8 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
       </p>
       <div class="row">
         {#if synth.audioReady}
-          <span class="chip chip-ok"><Check size={13} /> {tr('Audio activo')}</span>
-          <button class="btn btn-secondary btn-sm" onclick={testSound}><Volume2 size={14} /> {tr('Probar sonido')}</button>
+          <span class="chip chip-ok"><Ico n="check" size={13} /> {tr('Audio activo')}</span>
+          <button class="btn btn-secondary btn-sm" onclick={testSound}><Ico n="volume" size={14} /> {tr('Probar sonido')}</button>
         {:else}
           <button class="btn btn-primary btn-sm" onclick={activateAudio}>{tr('Activar audio')}</button>
         {/if}
@@ -205,7 +200,7 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
   <section class="panel card">
     <h2>{tr('Teclado MIDI')}</h2>
     <p class="pd">
-      {tr('Conecta tu Akai MPK Mini MK3 por USB. Sonoforge lee notas, velocidad, pitch bend, mod wheel (CC 1), sustain (CC 64) y los ocho knobs (CC 70–77).')}
+      {tr('Conecta tu teclado MIDI por USB. Sonoforge lee notas, velocidad, pitch bend, mod wheel (CC 1), sustain (CC 64) y los knobs (CC) que asignes.')}
     </p>
 
     <p class="status-line">
@@ -222,7 +217,7 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
           onclick={connect}
           disabled={midi.status === 'requesting' || midi.status === 'unsupported'}
         >
-          <Usb size={14} />
+          <Ico n="usb" size={14} />
           {midi.status === 'denied' ? tr('Reintentar') : tr('Conectar teclado MIDI')}
         </button>
       {/if}
@@ -242,9 +237,28 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
 
     {#if midi.learnTarget}
       <div class="learn-banner">
-        <span>{@html trf('Esperando un CC del MPK… mueve el knob que quieras asignar a {target}.', { target: `<strong>${labelFor(midi.learnTarget).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</strong>` })}</span>
+        <span>{@html trf('Esperando un CC de tu teclado… mueve el knob que quieras asignar a {target}.', { target: `<strong>${labelFor(midi.learnTarget).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</strong>` })}</span>
         <button class="btn btn-secondary btn-sm" onclick={() => midi.cancelLearn()}>{tr('Cancelar')}</button>
       </div>
+    {/if}
+
+    <div class="profile-row">
+      <label for="midi-profile">{tr('Perfil del teclado')}</label>
+      <select
+        id="midi-profile"
+        class="select"
+        value={midi.profile}
+        onchange={(e) => midi.setProfile(e.currentTarget.value)}
+      >
+        {#each PROFILES as p (p.id)}
+          <option value={p.id}>{tr(p.name)}</option>
+        {/each}
+      </select>
+    </div>
+    <p class="hintline">{tr('Elige tu teclado para cargar su mapeo de fábrica. Si no está en la lista, usa «Genérico» y asigna cada control con MIDI Learn.')}</p>
+
+    {#if bindingRows.length === 0}
+      <p class="hintline">{tr('Sin controles asignados todavía.')}</p>
     {/if}
 
     <ul class="bindings">
@@ -281,12 +295,12 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
       {tr('El progreso, los presets y el mapeo MIDI viven en tu navegador (almacenamiento local). Exporta una copia si quieres llevarla a otro equipo.')}
     </p>
     <div class="row">
-      <button class="btn btn-secondary btn-sm" onclick={exportProgress}><Download size={14} /> {tr('Exportar progreso')}</button>
+      <button class="btn btn-secondary btn-sm" onclick={exportProgress}><Ico n="download" size={14} /> {tr('Exportar progreso')}</button>
       <label class="btn btn-secondary btn-sm file-btn">
-        <Upload size={14} /> {tr('Importar progreso')}
+        <Ico n="upload" size={14} /> {tr('Importar progreso')}
         <input type="file" accept="application/json,.json" onchange={importProgress} class="sr-only" />
       </label>
-      <button class="btn btn-ghost btn-sm" onclick={resetProgress}><RotateCcw size={14} /> {tr('Reiniciar progreso')}</button>
+      <button class="btn btn-ghost btn-sm" onclick={resetProgress}><Ico n="reset" size={14} /> {tr('Reiniciar progreso')}</button>
       {#if presets.userPresets.length > 0}
         <button class="btn btn-ghost btn-sm" onclick={resetPresets}>{tr('Borrar mis presets')} ({presets.userPresets.length})</button>
       {/if}
@@ -514,6 +528,16 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
 
   .binding-forget:hover {
     color: var(--ink);
+  }
+
+  .profile-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 4px 0 6px;
+    font-size: 13px;
+    font-weight: 600;
   }
 
   .learn-row {
