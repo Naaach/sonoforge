@@ -122,8 +122,8 @@
     position: relative;
     flex: 1 1 0;
     height: 100%;
-    background: #ffffff;
-    border: 1px solid #b7c2d6;
+    background: var(--key-white);
+    border: 1px solid var(--key-line);
     border-radius: 0 0 7px 7px;
     margin-right: -1px;
     display: flex;
@@ -134,7 +134,7 @@
   }
 
   .white:hover {
-    background: #eef2f9;
+    background: var(--key-white-hover);
   }
 
   .white.active {
@@ -150,8 +150,8 @@
     position: absolute;
     top: 0;
     height: 62%;
-    background: #131a2c;
-    border: 1px solid #0b0f18;
+    background: var(--key-black);
+    border: 1px solid var(--key-black-line);
     border-top: 0;
     border-radius: 0 0 5px 5px;
     z-index: 2;
@@ -161,7 +161,7 @@
   }
 
   .black:hover {
-    background: #2c3852;
+    background: var(--key-black-hover);
   }
 
   .black.active {
@@ -171,7 +171,7 @@
 
   .note-label {
     font-size: 9.5px;
-    color: #6b768c;
+    color: var(--ink-3);
     pointer-events: none;
   }
 </style>

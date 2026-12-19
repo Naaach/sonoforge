@@ -1,96 +1,111 @@
 /* ==========================================================================
    Sonoforge — sistema visual
-   Dirección: laboratorio de ondas, luminoso y preciso.
-   Papel frío, tinta azul-noche, un ultramar como señal.
+   Dirección: terminal ASCII, futurista y sereno.
+   Todo en monoespaciada, bordes de caja, barras de bloques. Sin blancos ni
+   negros puros: papel de ceniza cálida (claro) y fósforo suave (oscuro).
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  --bg: #f3f5f9;
-  --surface: #ffffff;
-  --surface-2: #eef1f6;
-  --surface-3: #e3e8f1;
-  --ink: #0e1424;
-  --ink-2: #46516a;
-  --ink-3: #758096;
-  --line: #dbe1ec;
-  --line-strong: #bac5d8;
+  --bg: #e6e4da;
+  --surface: #eceae1;
+  --surface-2: #dedcd1;
+  --surface-3: #d0cec2;
+  --ink: #272a26;
+  --ink-2: #4d514a;
+  --ink-3: #6f7368;
+  --line: #bbb9ac;
+  --line-strong: #8d8b7e;
 
-  --accent: #2b45ff;
-  --accent-strong: #1d32d4;
-  --accent-soft: #e7ecff;
-  --accent-ink: #ffffff;
+  --accent: #2e6a56;
+  --accent-strong: #235443;
+  --accent-soft: #cfdcd1;
+  --accent-ink: #ecefe6;
 
-  --ok: #0b7a55;
-  --ok-soft: #ddf3e9;
-  --warn: #965a05;
-  --warn-soft: #faefd4;
-  --danger: #b62a41;
-  --danger-soft: #fbe2e7;
-  --violet: #6a45d0;
+  --ok: #3b7a3d;
+  --ok-soft: #d3e2cc;
+  --warn: #86581a;
+  --warn-soft: #eadcb9;
+  --danger: #a13c3c;
+  --danger-soft: #ecd0c9;
+  --violet: #66559c;
 
-  --viz-wave: #2b45ff;
-  --viz-spectrum: #0a8d80;
-  --viz-filter: #2b45ff;
-  --viz-envelope: #c07a00;
-  --viz-mod: #7a4ddb;
-  --viz-grid: rgba(14, 20, 36, 0.09);
-  --viz-axis: #758096;
+  --viz-wave: #2e6a56;
+  --viz-spectrum: #3b7d86;
+  --viz-filter: #2e6a56;
+  --viz-envelope: #a06a14;
+  --viz-mod: #66559c;
+  --viz-grid: rgba(39, 42, 38, 0.12);
+  --viz-axis: #6f7368;
 
-  --focus-ring: #2b45ff;
-  --shadow-1: 0 1px 2px rgba(15, 21, 36, 0.05), 0 10px 30px -18px rgba(15, 21, 36, 0.3);
-  --shadow-2: 0 2px 5px rgba(15, 21, 36, 0.07), 0 26px 50px -26px rgba(15, 21, 36, 0.4);
+  --focus-ring: #2e6a56;
+  --shadow-1: none;
+  --shadow-2: none;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --key-white: #dcdacd;
+  --key-white-hover: #cfcdbf;
+  --key-line: #9d9b8d;
+  --key-black: #34382f;
+  --key-black-hover: #4b5044;
+  --key-black-line: #23261f;
 
-  --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', sans-serif;
-  --font-ui: 'Archivo Variable', 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
 
-  --rail-w: 236px;
+  --font-display: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --font-ui: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --rail-w: 248px;
   --content-max: 1240px;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #0b0f18;
-  --surface: #121a2a;
-  --surface-2: #1a2437;
-  --surface-3: #23304a;
-  --ink: #edf1fa;
-  --ink-2: #a9b5ca;
-  --ink-3: #7f8da6;
-  --line: #212c40;
-  --line-strong: #36445d;
+  --bg: #16181a;
+  --surface: #1c1f21;
+  --surface-2: #232729;
+  --surface-3: #2c3134;
+  --ink: #cfd2c7;
+  --ink-2: #a2a69a;
+  --ink-3: #777c71;
+  --line: #2f3535;
+  --line-strong: #495050;
 
-  --accent: #8b9cff;
-  --accent-strong: #a9b8ff;
-  --accent-soft: #1b2753;
-  --accent-ink: #0b0f18;
+  --accent: #8fd1a9;
+  --accent-strong: #a8dfbd;
+  --accent-soft: #1f3128;
+  --accent-ink: #14181a;
 
-  --ok: #4ed3a3;
-  --ok-soft: #123328;
-  --warn: #f0b45a;
-  --warn-soft: #392b12;
-  --danger: #ff8c9c;
-  --danger-soft: #3a1821;
-  --violet: #b79bff;
+  --ok: #8fd1a9;
+  --ok-soft: #1c3026;
+  --warn: #d8ac62;
+  --warn-soft: #35291a;
+  --danger: #df8d8a;
+  --danger-soft: #38201f;
+  --violet: #b3a3e0;
 
-  --viz-wave: #93a4ff;
-  --viz-spectrum: #3dd6b5;
-  --viz-filter: #93a4ff;
-  --viz-envelope: #f2b55c;
-  --viz-mod: #b79bff;
-  --viz-grid: rgba(237, 241, 250, 0.1);
-  --viz-axis: #8b98b0;
+  --viz-wave: #8fd1a9;
+  --viz-spectrum: #7cc3cc;
+  --viz-filter: #8fd1a9;
+  --viz-envelope: #dcae63;
+  --viz-mod: #b3a3e0;
+  --viz-grid: rgba(207, 210, 199, 0.11);
+  --viz-axis: #8a9085;
 
-  --focus-ring: #93a4ff;
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 30px -18px rgba(0, 0, 0, 0.8);
-  --shadow-2: 0 2px 5px rgba(0, 0, 0, 0.4), 0 26px 50px -26px rgba(0, 0, 0, 0.9);
+  --focus-ring: #8fd1a9;
+  --shadow-1: none;
+  --shadow-2: none;
+
+  --key-white: #b4b8ab;
+  --key-white-hover: #c4c8bb;
+  --key-line: #5c6359;
+  --key-black: #262a27;
+  --key-black-hover: #3a4039;
+  --key-black-line: #14171a;
 }
 
 *,
@@ -109,9 +124,9 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: 16px;
-  line-height: 1.55;
-  font-feature-settings: 'ss01' on;
+  font-size: 14.5px;
+  line-height: 1.6;
+  font-feature-settings: 'calt' on;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;

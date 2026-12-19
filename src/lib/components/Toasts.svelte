@@ -60,11 +60,11 @@ import X from 'lucide-svelte/icons/x';
   }
 
   .toast-ok .toast-ico {
-    color: #7de4bd;
+    color: var(--ok);
   }
 
   .toast-warn .toast-ico {
-    color: #ffd27a;
+    color: var(--warn);
   }
 
   .toast-text {

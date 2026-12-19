@@ -244,7 +244,7 @@ import Usb from 'lucide-svelte/icons/usb';
   }
 
   .hero-title {
-    font-size: clamp(46px, 6.3vw, 86px);
+    font-size: clamp(34px, 4.4vw, 60px);
     line-height: 0.96;
     letter-spacing: -0.035em;
     font-weight: 600;

@@ -68,8 +68,8 @@
       ctx.clearRect(0, 0, w, h);
 
       const dark = settings.theme === 'dark';
-      const waveColor = dark ? '#93a4ff' : '#2b45ff';
-      const gridColor = dark ? 'rgba(237,241,250,0.1)' : 'rgba(14,20,36,0.09)';
+      const waveColor = dark ? '#8fd1a9' : '#2e6a56';
+      const gridColor = dark ? 'rgba(207,210,199,0.11)' : 'rgba(39,42,38,0.12)';
 
       // Retícula
       ctx.strokeStyle = gridColor;
@@ -154,7 +154,7 @@
       }
 
       // Marca de disparo (izquierda): la onda entra por aquí.
-      ctx.strokeStyle = dark ? 'rgba(237,241,250,0.35)' : 'rgba(14,20,36,0.28)';
+      ctx.strokeStyle = dark ? 'rgba(207,210,199,0.35)' : 'rgba(39,42,38,0.3)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0.5, 0);

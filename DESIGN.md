@@ -113,3 +113,10 @@ tipo de sistema como display, y motivos de «sinte analógico» de neón sobre n
 ## Capturas de referencia
 
 `docs/capturas/inicio.png` · `leccion.png` · `laboratorio.png` · `replica-superada.png` · `inicio-oscuro.png` · `movil.png`
+
+
+## Rama `ascii-ui` — estética terminal
+
+- Todo en JetBrains Mono; títulos con marcas de markdown (`#`, `##`), botones `[ así ]`, esquinas `+` en las cajas, barras de progreso de bloques, separadores punteados y cursor parpadeante en la marca.
+- Sin blancos ni negros puros: papel de ceniza `#e6e4da` / tinta `#272a26` (claro) y fósforo suave `#16181a` / `#cfd2c7` (oscuro). Acento verde apagado.
+- Capa estructural en `src/ascii.css` (carga después de `app.css`); la paleta vive en los tokens de `app.css`.
