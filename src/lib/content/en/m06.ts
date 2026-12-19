@@ -25,7 +25,7 @@ export const m06: Module = {
         },
         {
           t: 'p',
-          md: 'In Timbre, **Velocity → volume** decides how much the force affects the volume. At 0%, all notes sound the same; at 100%, playing softly barely makes a sound and playing hard gives full volume.'
+          md: 'In Sonoforge, **Velocity → volume** decides how much the force affects the volume. At 0%, all notes sound the same; at 100%, playing softly barely makes a sound and playing hard gives full volume.'
         },
         {
           t: 'challenge',
@@ -70,7 +70,7 @@ export const m06: Module = {
       blocks: [
         {
           t: 'p',
-          md: 'The **joystick** on the MPK Mini MK3 sends two messages: **pitch bend** (shifts the pitch continuously) and **mod wheel / CC 1** (a modulation wheel). In Timbre, the mod wheel adds **vibrato** automatically.'
+          md: 'The **joystick** on the MPK Mini MK3 sends two messages: **pitch bend** (shifts the pitch continuously) and **mod wheel / CC 1** (a modulation wheel). In Sonoforge, the mod wheel adds **vibrato** automatically.'
         },
         {
           t: 'p',
@@ -101,7 +101,7 @@ export const m06: Module = {
         {
           t: 'quiz',
           id: 'q-6-3',
-          q: 'What does the mod wheel add in Timbre?',
+          q: 'What does the mod wheel add in Sonoforge?',
           options: ['A vibrato (modulation of pitch)', 'An octave change', 'A high-pass filter'],
           answer: 0,
           explain: 'The mod wheel (CC 1) adds vibrato through a small LFO on the pitch.'

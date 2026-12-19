@@ -25,7 +25,7 @@ export const m10: Module = {
         },
         {
           t: 'p',
-          md: 'Tus osciladores clásicos (seno, triángulo, sierra, cuadrada) son, en cierto sentido, wavetables de un solo fotograma. En Timbre puedes cambiar entre esas «tablas» con el selector de forma de onda y ver cómo cambia el espectro.'
+          md: 'Tus osciladores clásicos (seno, triángulo, sierra, cuadrada) son, en cierto sentido, wavetables de un solo fotograma. En Sonoforge puedes cambiar entre esas «tablas» con el selector de forma de onda y ver cómo cambia el espectro.'
         },
         {
           t: 'quiz',

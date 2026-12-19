@@ -1,4 +1,4 @@
-# DESIGN — Timbre
+# DESIGN — Sonoforge
 
 > Dirección: **«cuaderno de laboratorio luminoso»**. Un instrumento de precisión sobre papel frío:
 > mucho aire, tinta azul-noche, un solo acento de señal (ultramar) y gráficas que son las protagonistas.

@@ -68,7 +68,7 @@ await page.waitForTimeout(900);
 await step('home: título y hero', async () => {
   const title = await page.title();
   const h1 = (await page.locator('h1').first().textContent())?.trim() ?? '';
-  if (!title.includes('Timbre')) throw new Error('title inesperado: ' + title);
+  if (!title.includes('Sonoforge')) throw new Error('title inesperado: ' + title);
   if (!h1.includes('El sonido se entiende')) throw new Error('h1 inesperado: ' + h1);
   return title;
 });

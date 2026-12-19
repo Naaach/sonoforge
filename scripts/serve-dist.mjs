@@ -50,4 +50,4 @@ const server = Bun.serve({
   }
 });
 
-console.log(`Timbre (dist) disponible en http://${hostname}:${server.port}`);
+console.log(`Sonoforge (dist) disponible en http://${hostname}:${server.port}`);

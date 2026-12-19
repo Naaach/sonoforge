@@ -1,9 +1,9 @@
 {
-  "name": "timbre",
+  "name": "sonoforge",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Timbre — laboratorio de síntesis de sonido para aprender desde cero con tu Akai MPK Mini MK3.",
+  "description": "Sonoforge — laboratorio de síntesis de sonido para aprender desde cero con tu Akai MPK Mini MK3.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

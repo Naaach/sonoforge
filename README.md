@@ -1,14 +1,14 @@
-# Timbre — laboratorio de síntesis de sonido
+# Sonoforge — laboratorio de síntesis de sonido
 
 > Aprende a esculpir el sonido con tu Akai MPK Mini MK3. De cero a héroe, tocando y viendo lo que pasa.
 
-**🌐 En vivo: <https://timbre.nachodiaz.es>** · Español / English (selector arriba a la derecha).
+**🌐 En vivo: <https://sonoforge.nachodiaz.es>** · Español / English (selector arriba a la derecha).
 
-**Timbre** es una aplicación web para aprender **síntesis de sonido** desde cero: 14 módulos, 58 lecciones,
+**Sonoforge** es una aplicación web para aprender **síntesis de sonido** desde cero: 14 módulos, 58 lecciones,
 60 quizzes, 43 retos con validación en vivo y 3 ejercicios de «replica el sonido» con análisis espectral real.
 Todo corre en el navegador; no hay backend ni cuentas.
 
-![Inicio de Timbre](docs/capturas/inicio.png)
+![Inicio de Sonoforge](docs/capturas/inicio.png)
 
 ---
 

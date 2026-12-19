@@ -95,7 +95,7 @@ forma/textura alternativa para daltonismo (no solo color). Ej.: onda = `#5B8CFF`
 ### 4.1 Bienvenida / Onboarding
 
 ```
-  [ logo Timbre ]                              [ continuar → ]
+  [ logo Sonoforge ]                              [ continuar → ]
   ─────────────────────────────────────────────────────────────
         "Aprende a diseñar sonidos, desde cero."
         Un sintetizador real en tu navegador, con tu MPK Mini MK3.

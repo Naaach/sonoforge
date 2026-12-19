@@ -84,7 +84,7 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
 
   $effect(() => {
     if (typeof document !== 'undefined') {
-      document.title = `${pageTitle} · Timbre`;
+      document.title = `${pageTitle} · Sonoforge`;
     }
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -111,7 +111,7 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
 
 <div class="app-shell">
   <aside class="rail">
-    <a class="brand" href="#/" aria-label={tr('Timbre, ir al inicio')}>
+    <a class="brand" href="#/" aria-label={tr('Sonoforge, ir al inicio')}>
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 34 34">
           <rect width="34" height="34" rx="10" fill="var(--accent)" />
@@ -125,7 +125,7 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
         </svg>
       </span>
       <span class="brand-text">
-        <span class="brand-name">Timbre</span>
+        <span class="brand-name">Sonoforge</span>
         <span class="brand-sub">{tr('laboratorio de sonido')}</span>
       </span>
     </a>
@@ -226,7 +226,7 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
     </main>
 
     <footer class="app-footer">
-      {trf('Timbre · laboratorio de síntesis · {done} de {total} lecciones completadas', { done: progress.completed.length, total: TOTAL_LESSONS })}
+      {trf('Sonoforge · laboratorio de síntesis · {done} de {total} lecciones completadas', { done: progress.completed.length, total: TOTAL_LESSONS })}
     </footer>
   </div>
 </div>

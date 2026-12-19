@@ -23,7 +23,7 @@ export const EN: Record<string, string> = {
   'Conecta el MPK por USB y actualiza.': 'Connect the MPK via USB and refresh.',
   'Conecta tu Akai MPK Mini MK3.': 'Connect your Akai MPK Mini MK3.',
   'Saltar al contenido': 'Skip to content',
-  'Timbre, ir al inicio': 'Timbre, go to home',
+  'Sonoforge, ir al inicio': 'Sonoforge, go to home',
   'laboratorio de sonido': 'sound laboratory',
   Principal: 'Main',
   'Tu teclado MIDI': 'Your MIDI keyboard',
@@ -37,8 +37,8 @@ export const EN: Record<string, string> = {
   'Activar audio': 'Enable audio',
   'Audio activado.': 'Audio enabled.',
   'Audio activado. Toca una tecla para oír tu sonido.': 'Audio enabled. Press a key to hear your sound.',
-  'Timbre · laboratorio de síntesis · {done} de {total} lecciones completadas':
-    'Timbre · synthesis laboratory · {done} of {total} lessons completed',
+  'Sonoforge · laboratorio de síntesis · {done} de {total} lecciones completadas':
+    'Sonoforge · synthesis laboratory · {done} of {total} lessons completed',
   'Pidiendo permiso…': 'Requesting permission…',
   'Web MIDI no disponible': 'Web MIDI unavailable',
   Conectar: 'Connect',
@@ -98,8 +98,8 @@ export const EN: Record<string, string> = {
   'Pitch bend · Mod wheel (vibrato)': 'Pitch bend · Mod wheel (vibrato)',
   'Sustain pedal': 'Sustain pedal',
   'Sostenido (CC 64)': 'Sustain (CC 64)',
-  'Timbre · un laboratorio para aprender síntesis · fuentes citadas en cada lección':
-    'Timbre · a lab for learning synthesis · sources cited in every lesson',
+  'Sonoforge · un laboratorio para aprender síntesis · fuentes citadas en cada lección':
+    'Sonoforge · a lab for learning synthesis · sources cited in every lesson',
 
   // --- CourseMap.svelte -----------------------------------------------------
   'El curso completo': 'The full course',
@@ -236,8 +236,8 @@ export const EN: Record<string, string> = {
   'Frecuencia de muestreo': 'Sample rate',
   'Voces máximas': 'Max voices',
   'Estado del contexto': 'Context state',
-  'Conecta tu Akai MPK Mini MK3 por USB. Timbre lee notas, velocidad, pitch bend, mod wheel (CC 1), sustain (CC 64) y los ocho knobs (CC 70–77).':
-    'Connect your Akai MPK Mini MK3 via USB. Timbre reads notes, velocity, pitch bend, mod wheel (CC 1), sustain (CC 64) and the eight knobs (CC 70–77).',
+  'Conecta tu Akai MPK Mini MK3 por USB. Sonoforge lee notas, velocidad, pitch bend, mod wheel (CC 1), sustain (CC 64) y los ocho knobs (CC 70–77).':
+    'Connect your Akai MPK Mini MK3 via USB. Sonoforge reads notes, velocity, pitch bend, mod wheel (CC 1), sustain (CC 64) and the eight knobs (CC 70–77).',
   'Conectado y escuchando.': 'Connected and listening.',
   'Permiso concedido, pero no hay dispositivos conectados.': 'Permission granted, but no devices are connected.',
   'Aún no has conectado el teclado.': 'You have not connected the keyboard yet.',
@@ -264,7 +264,7 @@ export const EN: Record<string, string> = {
   'lecciones completadas': 'lessons completed',
   'presets propios': 'own presets',
   'controles MIDI asignados': 'MIDI controls assigned',
-  'Acerca de Timbre': 'About Timbre',
+  'Acerca de Sonoforge': 'About Sonoforge',
   'Un laboratorio de síntesis para aprender de 0 a héroe. Cada lección cita sus fuentes y todo se calcula en tu navegador: no se envía nada a ningún servidor.':
     'A synthesis lab to learn from zero to hero. Each lesson cites its sources and everything is computed in your browser: nothing is sent to any server.',
   'Especificación completa del producto en la carpeta docs/ del repositorio.':

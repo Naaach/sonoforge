@@ -81,7 +81,7 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `timbre-progreso-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `sonoforge-progreso-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -205,7 +205,7 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
   <section class="panel card">
     <h2>{tr('Teclado MIDI')}</h2>
     <p class="pd">
-      {tr('Conecta tu Akai MPK Mini MK3 por USB. Timbre lee notas, velocidad, pitch bend, mod wheel (CC 1), sustain (CC 64) y los ocho knobs (CC 70–77).')}
+      {tr('Conecta tu Akai MPK Mini MK3 por USB. Sonoforge lee notas, velocidad, pitch bend, mod wheel (CC 1), sustain (CC 64) y los ocho knobs (CC 70–77).')}
     </p>
 
     <p class="status-line">
@@ -298,7 +298,7 @@ import Volume2 from 'lucide-svelte/icons/volume-2';
   </section>
 
   <section class="panel card about">
-    <h2>{tr('Acerca de Timbre')}</h2>
+    <h2>{tr('Acerca de Sonoforge')}</h2>
     <p class="pd">
       {tr('Un laboratorio de síntesis para aprender de 0 a héroe. Cada lección cita sus fuentes y todo se calcula en tu navegador: no se envía nada a ningún servidor.')}
     </p>

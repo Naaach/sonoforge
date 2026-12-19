@@ -25,7 +25,7 @@ export const m06: Module = {
         },
         {
           t: 'p',
-          md: 'En Timbre, **Velocidad → volumen** decide cuánto afecta la fuerza al volumen. A 0 %, todas las notas suenan igual; al 100 %, tocar suave apenas suena y tocar fuerte da todo su volumen.'
+          md: 'En Sonoforge, **Velocidad → volumen** decide cuánto afecta la fuerza al volumen. A 0 %, todas las notas suenan igual; al 100 %, tocar suave apenas suena y tocar fuerte da todo su volumen.'
         },
         {
           t: 'challenge',
@@ -70,7 +70,7 @@ export const m06: Module = {
       blocks: [
         {
           t: 'p',
-          md: 'El **joystick** del MPK Mini MK3 envía dos mensajes: **pitch bend** (desplaza la afinación de forma continua) y **mod wheel / CC 1** (una rueda de modulación). En Timbre, el mod wheel añade **vibrato** automáticamente.'
+          md: 'El **joystick** del MPK Mini MK3 envía dos mensajes: **pitch bend** (desplaza la afinación de forma continua) y **mod wheel / CC 1** (una rueda de modulación). En Sonoforge, el mod wheel añade **vibrato** automáticamente.'
         },
         {
           t: 'p',
@@ -101,7 +101,7 @@ export const m06: Module = {
         {
           t: 'quiz',
           id: 'q-6-3',
-          q: '¿Qué añade el mod wheel en Timbre?',
+          q: '¿Qué añade el mod wheel en Sonoforge?',
           options: ['Un vibrato (modulación de la afinación)', 'Un cambio de octava', 'Un filtro paso alto'],
           answer: 0,
           explain: 'El mod wheel (CC 1) añade vibrato mediante un pequeño LFO sobre la afinación.'

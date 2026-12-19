@@ -1,11 +1,11 @@
-# PRODUCT — Timbre
+# PRODUCT — Sonoforge
 
 ## Qué es
 
-**Timbre** es un laboratorio de síntesis de sonido en el navegador para aprender **de 0 a héroe**, usando el
+**Sonoforge** es un laboratorio de síntesis de sonido en el navegador para aprender **de 0 a héroe**, usando el
 **Akai MPK Mini MK3** (o el teclado virtual) como instrumento. Escuchas, tocas, ves y compruebas.
 
-- **Nombre:** Timbre (provisional; alternativas: Resonancia, Patchwork, Síntesis).
+- **Nombre:** Sonoforge.
 - **Tagline:** «El sonido se entiende cuando lo ves.»
 - **Idioma:** español.
 - **Estado:** v0.1 funcional (spec en `docs/`, notas de implementación en `docs/10-*`).

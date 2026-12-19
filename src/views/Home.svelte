@@ -222,7 +222,7 @@ import Usb from 'lucide-svelte/icons/usb';
   </section>
 
   <footer class="home-foot">
-    {tr('Timbre · un laboratorio para aprender síntesis · fuentes citadas en cada lección')}
+    {tr('Sonoforge · un laboratorio para aprender síntesis · fuentes citadas en cada lección')}
   </footer>
 </div>
 

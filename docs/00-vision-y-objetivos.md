@@ -2,7 +2,7 @@
 
 ## 1. Resumen ejecutivo
 
-**Timbre** es una aplicación web que enseña **síntesis de sonido** de forma práctica, visual y
+**Sonoforge** es una aplicación web que enseña **síntesis de sonido** de forma práctica, visual y
 progresiva, desde cero hasta un nivel avanzado ("0 to hero"). El usuario conecta su **Akai MPK
 Mini MK3** por USB MIDI, manipula un sintetizador real que se ejecuta en el navegador (Web Audio
 API) y **ve** —en tiempo real— el resultado de cada acción sobre el sonido: forma de onda,
@@ -111,7 +111,7 @@ del usuario como instrumento principal.
 
 ## 11. Nombre y marca (provisional)
 
-- **Nombre:** *Timbre* (el término musical que define el "color" de un sonido).
+- **Nombre:** *Sonoforge*.
 - Alternativas: *Resonancia*, *Patchwork*, *Síntesis*.
 - **Tono de marca:** didáctico, cercano, preciso; sin infantilizar.
 - **Identidad visual:** limpia, moderna, refinada (ver [05 — UX y diseño](05-experiencia-de-usuario-y-diseno.md)).

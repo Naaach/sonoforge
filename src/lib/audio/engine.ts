@@ -1,5 +1,5 @@
 /**
- * Motor de sonido de Timbre — núcleo didáctico sobre Web Audio API.
+ * Motor de sonido de Sonoforge — núcleo didáctico sobre Web Audio API.
  *
  * - Cada nota crea una "voz": 2 osciladores + sub + ruido + FM + filtro
  *   + envolventes + LFO + vibrato.

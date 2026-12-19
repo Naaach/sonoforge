@@ -25,7 +25,7 @@ export const m10: Module = {
         },
         {
           t: 'p',
-          md: 'Your classic oscillators (sine, triangle, saw, square) are, in a sense, single-frame wavetables. In Timbre you can switch between those “tables” with the waveform selector and see how the spectrum changes.'
+          md: 'Your classic oscillators (sine, triangle, saw, square) are, in a sense, single-frame wavetables. In Sonoforge you can switch between those “tables” with the waveform selector and see how the spectrum changes.'
         },
         {
           t: 'quiz',
