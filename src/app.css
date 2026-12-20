@@ -477,3 +477,17 @@ hr {
     display: none;
   }
 }
+
+/* Términos del glosario (tooltip en GlossaryTip) */
+.md .gl {
+  text-decoration: underline dotted var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.md .gl:hover,
+.md .gl:focus-visible {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  outline: none;
+  border-radius: 3px;
+}

@@ -13,6 +13,12 @@ export const EN: Record<string, string> = {
   Laboratorio: 'Laboratory',
   Progreso: 'Progress',
   Ajustes: 'Settings',
+  Glosario: 'Glossary',
+  'Ver más en el glosario': 'See more in the glossary',
+  'Buscar un término…': 'Search a term…',
+  'Sin resultados para «{q}».': 'No results for “{q}”.',
+  'Los términos del curso explicados en pocas palabras. En las lecciones, pasa el ratón por las palabras subrayadas para ver su definición.':
+    'The course’s terms in a few words. In lessons, hover the underlined words to see their definition.',
   'El curso': 'The course',
 
   // --- App.svelte -----------------------------------------------------------
