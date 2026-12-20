@@ -196,7 +196,7 @@ class SequencerStore {
     const st = this.pattern.tracks[t].steps[s];
     st.degree = Math.max(-40, Math.min(40, Math.round(degree)));
     if (st.state === 0) st.state = 1;
-    if (!this.playing) void this.eng().audition(t, s);
+    void this.eng().audition(t, s); // también con el loop sonando: así se oye la nota que eliges
     this.touch();
   }
 
