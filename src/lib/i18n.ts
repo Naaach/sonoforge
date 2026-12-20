@@ -73,8 +73,8 @@ export const EN: Record<string, string> = {
   'El módulo 0 te enseña a leer el sonido.': 'Module 0 teaches you to read sound.',
   Ir: 'Go',
   'De cero a diseñar sonidos': 'From zero to designing sounds',
-  'Un recorrido de catorce módulos. Primero entiendes, luego tocas, luego compruebas.':
-    'A journey through fourteen modules. First you understand, then you play, then you check.',
+  'Un recorrido de quince módulos. Primero entiendes, luego tocas, luego compruebas.':
+    'A journey through fifteen modules. First you understand, then you play, then you check.',
   'Ver el curso completo': 'See the full course',
   'Todo lo que escuchas, lo ves.': 'Everything you hear, you see.',
   'Ningún parámetro cambia a ciegas: cada gesto mueve una gráfica en tiempo real.':
@@ -498,7 +498,7 @@ export const EN: Record<string, string> = {
   "encendido": "on",
   "acento": "accent",
   "Sonido de la pista": "Track sound",
-  "Pista del secuenciador": "Track",
+  "Pista n.º": "Track no.",
   "Silenciar": "Mute",
   "Volumen": "Volume",
   "Tipo de pista": "Track type",
