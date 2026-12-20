@@ -40,7 +40,9 @@ La app usa rutas con `#` (`/#/curso/m03-l1`), que Umami no detecta solo. `inicia
 | `audio-activado` | El audio arranca (1 vez por visita) | — |
 | `midi-conectar-clic` | Pide conectar el teclado MIDI (1 vez por visita) | — |
 | `midi-conectado` | Hay un teclado MIDI conectado (1 vez por visita) | — |
-| `midi-perfil-cambiado` | Elige perfil de teclado a mano | `perfil` (`mpk`, `launchkey`, `generic`) |
+| `midi-perfil-cambiado` | Elige perfil de teclado a mano | `perfil` (`mpk`, `launchkey`, `auto`, `generic`) |
+| `midi-detectado` | Se detecta un teclado al conectarlo | `perfil` (`mpk`, `launchkey`, `auto`) |
+| `midi-auto-asignado` | Un CC se asigna solo a un parámetro (perfil auto) | `parametro` |
 | `midi-learn-asignado` | Asigna un control con MIDI Learn | `parametro` |
 | `idioma-cambiado` | Cambia entre ES y EN | `idioma` |
 | `tema-cambiado` | Cambia entre claro y oscuro | `tema` |
