@@ -14,6 +14,8 @@
   import Learn from './views/Learn.svelte';
   import Sandbox from './views/Sandbox.svelte';
   import ProgressView from './views/ProgressView.svelte';
+  import GlossaryView from './views/GlossaryView.svelte';
+  import GlossaryTip from './lib/components/GlossaryTip.svelte';
   import SettingsView from './views/SettingsView.svelte';
   import Toasts from './lib/components/Toasts.svelte';
   import MidiHud from './lib/components/MidiHud.svelte';
@@ -24,6 +26,7 @@
     { view: 'learn', label: 'Curso' },
     { view: 'sandbox', label: 'Laboratorio' },
     { view: 'progress', label: 'Progreso' },
+    { view: 'glossary', label: 'Glosario' },
     { view: 'settings', label: 'Ajustes' }
   ];
 
@@ -37,6 +40,8 @@
         return '#/laboratorio';
       case 'progress':
         return '#/progreso';
+      case 'glossary':
+        return '#/glosario';
       case 'settings':
         return '#/ajustes';
     }
@@ -47,6 +52,7 @@
     learn: 'El curso',
     sandbox: 'Laboratorio',
     progress: 'Progreso',
+    glossary: 'Glosario',
     settings: 'Ajustes'
   };
 
@@ -213,6 +219,8 @@
         <Sandbox />
       {:else if nav.view === 'progress'}
         <ProgressView />
+      {:else if nav.view === 'glossary'}
+        <GlossaryView />
       {:else}
         <SettingsView />
       {/if}
@@ -236,6 +244,7 @@
 
 <Boot />
 <Toasts />
+<GlossaryTip />
 <MidiHud />
 
 <style>

@@ -1,4 +1,4 @@
-export type ViewName = 'home' | 'learn' | 'sandbox' | 'progress' | 'settings';
+export type ViewName = 'home' | 'learn' | 'sandbox' | 'progress' | 'glossary' | 'settings';
 
 /**
  * Enrutado mínimo por hash (deep-linkable) sin dependencias externas.
@@ -8,6 +8,7 @@ export type ViewName = 'home' | 'learn' | 'sandbox' | 'progress' | 'settings';
  *   #/laboratorio    → sandbox
  *   #/laboratorio/secuenciador → sandbox, pestaña del secuenciador
  *   #/progreso       → progreso
+ *   #/glosario       → glosario (`?t=<id>` resalta un término)
  *   #/ajustes        → ajustes
  */
 class NavStore {
@@ -39,6 +40,9 @@ class NavStore {
     } else if (head === 'progreso') {
       this.view = 'progress';
       this.lessonId = '';
+    } else if (head === 'glosario') {
+      this.view = 'glossary';
+      this.lessonId = '';
     } else if (head === 'ajustes') {
       this.view = 'settings';
       this.lessonId = '';
@@ -60,6 +64,7 @@ class NavStore {
       learn: 'curso',
       sandbox: 'laboratorio',
       progress: 'progreso',
+      glossary: 'glosario',
       settings: 'ajustes'
     };
     const hash = view === 'learn' && lessonId ? `#/curso/${lessonId}` : `#/${map[view]}`;
