@@ -10,6 +10,16 @@
 
   let chosen = $state<number | null>(null);
 
+  // Orden aleatorio de las opciones (cada vez que se abre); `chosen` y `answer` siguen usando el índice original.
+  const order = $derived.by(() => {
+    const o = block.options.map((_, i) => i);
+    for (let i = o.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [o[i], o[j]] = [o[j], o[i]];
+    }
+    return o;
+  });
+
   const solved = $derived(progress.quizCorrect.includes(block.id));
   const isCorrect = $derived(chosen === block.answer);
 
@@ -36,7 +46,8 @@
   <p class="quiz-q"><Md text={block.q} /></p>
 
   <div class="quiz-options" role="group" aria-label={tr('Opciones de respuesta')}>
-    {#each block.options as opt, i (i)}
+    {#each order as i, pos (i)}
+      {@const opt = block.options[i]}
       <button
         type="button"
         class="quiz-opt"
@@ -45,7 +56,7 @@
         disabled={solved}
         onclick={() => pick(i)}
       >
-        <span class="opt-mark mono">{String.fromCharCode(65 + i)}</span>
+        <span class="opt-mark mono">{String.fromCharCode(65 + pos)}</span>
         <span class="opt-text">{opt}</span>
         {#if solved && chosen === i}
           <Ico n="check" size={16} />

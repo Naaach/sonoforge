@@ -11,8 +11,13 @@
   const entry = $derived(id ? GLOSSARY_BY_ID.get(id) : undefined);
   const t = $derived(entry?.[locale.locale]);
 
+  const OPEN_DELAY = 500; // ms: evita que salte al pasar el ratón de largo
+
   function show(el: HTMLElement) {
     clearTimeout(timer);
+    timer = window.setTimeout(() => open(el), id ? 120 : OPEN_DELAY);
+  }
+  function open(el: HTMLElement) {
     const r = el.getBoundingClientRect();
     const below = r.top < 170;
     pos = {

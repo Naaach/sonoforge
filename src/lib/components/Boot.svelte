@@ -123,6 +123,5 @@
 
   .boot-cursor {
     color: var(--accent);
-    animation: ascii-blink 0.9s steps(1) infinite;
   }
 </style>
