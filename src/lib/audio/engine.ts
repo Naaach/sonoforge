@@ -55,6 +55,9 @@ export interface VoiceHandle {
   velCutoffScale: number;
   filterEnv: VoiceFilterEnv | null;
   lfoGain: GainNode | null;
+  lfoNode: OscillatorNode | null;
+  noiseGain: GainNode | null;
+  fm: { mod: OscillatorNode; gain: GainNode } | null;
   vibrato: GainNode;
   sources: VoiceSource[];
   nodes: AudioNode[];
@@ -99,6 +102,12 @@ function getNoiseBuffer(ctx: BaseAudioContext): AudioBuffer {
     NOISE_CACHE.set(ctx, buf);
   }
   return buf;
+}
+
+function lfoDepth(target: SynthParams['lfo']['target'], depth: number, cutoff: number): number {
+  if (target === 'pitch') return depth * 120; // cents
+  if (target === 'cutoff') return depth * Math.max(150, cutoff * 2.5);
+  return depth * 0.45;
 }
 
 /** Crea una voz completa y la conecta a `destination`, con sus envolventes programadas. */
@@ -154,12 +163,14 @@ export function buildVoice(ctx: BaseAudioContext, params: SynthParams, o: BuildV
   addOsc('sub', 'sine', 0.5, 0, params.sub.level);
 
   // Ruido blanco (buffer fijo, en bucle)
-  if (params.noise.level > 0.0001) {
+  let noiseGain: GainNode | null = null;
+  if (params.noise.level > 0.0001 || !o.skipSilent) {
     const src = ctx.createBufferSource();
     src.buffer = getNoiseBuffer(ctx);
     src.loop = true;
     const g = ctx.createGain();
     g.gain.value = params.noise.level * 0.2;
+    noiseGain = g;
     src.connect(g);
     g.connect(mix);
     src.start(o.startTime);
@@ -170,12 +181,14 @@ export function buildVoice(ctx: BaseAudioContext, params: SynthParams, o: BuildV
   // FM: un seno modula la frecuencia del oscilador 1
   const osc1Node = oscillators.find((x) => x.kind === 'osc1')?.node;
   const carrierFreq = freq * Math.pow(2, params.osc1.octave);
-  if (osc1Node && params.fm.amount > 0.001) {
+  let fm: VoiceHandle['fm'] = null;
+  if (osc1Node && (params.fm.amount > 0.001 || !o.skipSilent)) {
     const modNode = ctx.createOscillator();
     modNode.type = 'sine';
     modNode.frequency.setValueAtTime(carrierFreq * params.fm.ratio, o.startTime);
     const modGain = ctx.createGain();
     modGain.gain.setValueAtTime(carrierFreq * params.fm.amount * 8, o.startTime);
+    fm = { mod: modNode, gain: modGain };
     modNode.connect(modGain);
     modGain.connect(osc1Node.frequency);
     modNode.start(o.startTime);
@@ -231,15 +244,15 @@ export function buildVoice(ctx: BaseAudioContext, params: SynthParams, o: BuildV
 
   // LFO de modulación (pitch / cutoff / amplitud)
   let lfoGain: GainNode | null = null;
+  let lfoNode: OscillatorNode | null = null;
   const lfo = params.lfo;
-  if (lfo.target !== 'none' && lfo.depth > 0.0001) {
+  if (lfo.target !== 'none' && (lfo.depth > 0.0001 || !o.skipSilent)) {
     const node = ctx.createOscillator();
     node.type = lfo.wave;
     node.frequency.value = lfo.rate;
+    lfoNode = node;
     lfoGain = ctx.createGain();
-    if (lfo.target === 'pitch') lfoGain.gain.value = lfo.depth * 120; // cents
-    else if (lfo.target === 'cutoff') lfoGain.gain.value = lfo.depth * Math.max(150, baseCutoff * 2.5);
-    else lfoGain.gain.value = lfo.depth * 0.45;
+    lfoGain.gain.value = lfoDepth(lfo.target, lfo.depth, baseCutoff);
     node.connect(lfoGain);
     if (lfo.target === 'pitch') {
       for (const osc of oscillators) lfoGain.connect(osc.node.detune);
@@ -292,6 +305,9 @@ export function buildVoice(ctx: BaseAudioContext, params: SynthParams, o: BuildV
     velCutoffScale,
     filterEnv,
     lfoGain,
+    lfoNode,
+    noiseGain,
+    fm,
     vibrato,
     sources,
     nodes,
@@ -415,7 +431,21 @@ export function applyLiveParams(v: VoiceHandle, p: SynthParams, now: number, ben
       osc.node.type = spec.wave;
       osc.baseDetune = spec.detune;
       osc.node.detune.setTargetAtTime(spec.detune + bendCents, now, 0.012);
+      osc.mult = Math.pow(2, spec.octave);
+      osc.node.frequency.setTargetAtTime(Math.max(1, midiToFreq(v.note) * osc.mult), now, 0.012);
     }
+  }
+  v.noiseGain?.gain.setTargetAtTime(p.noise.level * 0.2, now, 0.012);
+  if (v.fm) {
+    const carrier = midiToFreq(v.note) * Math.pow(2, p.osc1.octave);
+    v.fm.mod.frequency.setTargetAtTime(carrier * p.fm.ratio, now, 0.012);
+    v.fm.gain.gain.setTargetAtTime(carrier * p.fm.amount * 8, now, 0.012);
+  }
+  // El destino del LFO (tono/corte/volumen) se cablea al crear la nota; el resto sí cambia en vivo.
+  if (v.lfoNode && v.lfoGain) {
+    v.lfoNode.type = p.lfo.wave;
+    v.lfoNode.frequency.setTargetAtTime(p.lfo.rate, now, 0.015);
+    v.lfoGain.gain.setTargetAtTime(lfoDepth(p.lfo.target, p.lfo.depth, cutoff), now, 0.015);
   }
 }
 
