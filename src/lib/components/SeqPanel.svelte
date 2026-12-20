@@ -167,7 +167,7 @@
           </select>
         </div>
 
-        <div class="cells" role="group" aria-label={`${tr('Pista del secuenciador')} ${t + 1}`}>
+        <div class="cells" role="group" aria-label={`${tr('Pista n.º')} ${t + 1}`}>
           {#each tk.steps as st, s (s)}
             <button
               id={`seq-${t}-${s}`}
@@ -200,7 +200,7 @@
   </div>
 
   <div class="strip card">
-    <span class="lbl">{tr('Pista del secuenciador')} {seq.selectedTrack + 1} · {sel.name}</span>
+    <span class="lbl">{tr('Pista n.º')} {seq.selectedTrack + 1} · {sel.name}</span>
     <div class="seg" role="group" aria-label={tr('Tipo de pista')}>
       <button class="seg-btn" class:active={sel.kind === 'drum'} onclick={() => seq.setKind(seq.selectedTrack, 'drum')}>{tr('Percusión')}</button>
       <button class="seg-btn" class:active={sel.kind === 'melodic'} onclick={() => seq.setKind(seq.selectedTrack, 'melodic')}>{tr('Melódica')}</button>
@@ -228,7 +228,7 @@
   {#if seq.editing !== null}
     <div class="editbar card" role="status">
       <p>
-        <b>{tr('Editando')}: {tr('Pista del secuenciador')} {seq.editing + 1} · {p.tracks[seq.editing].name}</b>
+        <b>{tr('Editando')}: {tr('Pista n.º')} {seq.editing + 1} · {p.tracks[seq.editing].name}</b>
         {#if p.tracks[seq.editing].source === 'custom'}<span class="chip chip-warn">{tr('Modificado')}</span>{/if}
         <br />{tr('Lo que muevas en el rack (o en los knobs del MPK) se oye en el loop.')}
       </p>
@@ -293,7 +293,7 @@
   .editbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; border: 1px solid var(--accent); }
   .editbar p { flex: 1 1 280px; font-size: 13px; line-height: 1.5; }
   .save { display: flex; gap: 8px; flex-wrap: wrap; }
-  .side header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .side header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; margin-bottom: 8px; }
   .side h2 { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
 
   /* Móvil: solo la pista elegida es editable (2 × 8); las demás quedan como resumen en puntos. */

@@ -1,14 +1,17 @@
 # Sonoforge — laboratorio de síntesis de sonido
 
-> Aprende a esculpir el sonido con tu Akai MPK Mini MK3. De cero a héroe, tocando y viendo lo que pasa.
+> Aprende a esculpir el sonido con tu teclado MIDI y llévalo a un loop de 4 pistas. De cero a héroe, tocando y viendo lo que pasa.
 
 **🌐 En vivo: <https://sonoforge.nachodiaz.es>** · Español / English (selector arriba a la derecha).
 
 **Sonoforge** es una aplicación web para aprender **síntesis de sonido** desde cero: 15 módulos, 63 lecciones,
 65 quizzes, 53 retos con validación en vivo y 3 ejercicios de «replica el sonido» con análisis espectral real.
+Incluye un **secuenciador por pasos de 4 pistas × 16 pasos** donde cada pista suena con un preset de tu sintetizador.
 Todo corre en el navegador; no hay backend ni cuentas.
 
 ![Inicio de Sonoforge](docs/capturas/inicio.png)
+
+![Secuenciador de Sonoforge](docs/capturas/secuenciador.png)
 
 Analítica sin cookies (Umami) y catálogo de eventos: [docs/11-eventos-umami.md](docs/11-eventos-umami.md).
 
@@ -31,7 +34,7 @@ bun run serve      # → http://127.0.0.1:4173
 ```
 
 > El audio se activa con el primer gesto (tocar una tecla o pulsar «Activar audio»), como exige el navegador.
-> Para conectar el Akai: pulsa **Conectar** → acepta el permiso MIDI. En Safari/Firefox, que no tienen Web MIDI,
+> Para conectar tu teclado MIDI: pulsa **Conectar** → acepta el permiso MIDI. En Safari/Firefox, que no tienen Web MIDI,
 > el teclado virtual y todo lo demás siguen funcionando.
 
 ---
@@ -49,12 +52,34 @@ bun run serve      # → http://127.0.0.1:4173
 - **Efectos**: delay (tiempo, feedback, mezcla), reverb por convolución, drive; limitador de salida.
 - **12 presets de fábrica** + presets propios guardables y borrables.
 
-### MIDI — Akai MPK Mini MK3
+### Secuenciador por pasos (4 pistas × 16 pasos)
+
+- Pestaña **Secuenciador** dentro del Laboratorio (`#/laboratorio/secuenciador`, enlazable). Pulsa ▶ y suena «Primer loop».
+- **4 pistas**, cada una con su propio sonido: preset de fábrica o tuyo, de **percusión** o **melódica**; mute, solo, volumen, gate y choke.
+- Pasos con **apagado / encendido / acento** (el acento abre el filtro si el sonido responde a la velocity). Notas por **grados de una escala**
+  (pentatónica menor y mayor, menor, mayor, cromática): cambiar de escala o de tónica transpone todo el patrón.
+- BPM 60–180 editable sonando, swing, **5 plantillas** (Primer loop, Four on the floor, Boom bap, Dembow, Vacío) y persistencia en el navegador.
+- **Edita el sonido de una pista con el rack del Laboratorio** (o con los knobs del MIDI) mientras el loop suena; «Dejar de editar» restaura tu sonido.
+- El **teclado** (virtual o MIDI) suena con el sonido de la pista y escribe la nota en el paso seleccionado.
+- **Compartir por enlace** sin servidor: el patrón y sus sonidos viajan en el fragmento `#`; al abrirlo aparece un banner
+  «Escuchar · Guardar copia · Descartar» que no pisa tu patrón. Ese fragmento nunca llega a la analítica.
+- Reloj de audio con *lookahead* desde un Worker (no se frena en segundo plano) y descarte de pasos atrasados; cada paso se programa una sola vez (con tests).
+- Teclado y accesibilidad: rejilla con foco itinerante, `aria-pressed`, etiquetas con pista/paso/nota; en móvil se edita una pista a la vez.
+- En el curso: módulo **m14 · Del sonido a la canción** (5 lecciones) con bloques de rejilla y retos sobre el patrón.
+
+Especificación completa y pendientes: [`docs/12-secuenciador.md`](docs/12-secuenciador.md).
+
+### MIDI — detección y autoasignación
 
 - Web MIDI API: detección en caliente, permisos, estado y monitor del último mensaje.
-- Notas + velocity, pitch bend, mod wheel (CC 1), sustain (CC 64) y los ocho knobs (**CC 70–77**).
-- Mapeo por defecto: Cutoff · Resonancia · Attack · Release · Env→filtro · LFO rate · LFO depth · Volumen.
+- Notas + velocity, pitch bend, mod wheel (CC 1), sustain (CC 64) y los knobs/faders.
+- **Detección por nombre y fabricante** (el navegador no da más: no hay ID de modelo). Con un **Akai MPK Mini** los ocho knobs
+  (CC 70–77) se asignan solos: Cutoff · Resonancia · Attack · Release · Env→filtro · LFO rate · LFO depth · Volumen.
+- Con un **teclado desconocido**, el perfil **Automático** asigna los primeros ocho CC que muevas a esos mismos parámetros, sin
+  necesidad de conocer el modelo. Nunca pisa asignaciones hechas a mano.
 - **MIDI Learn** para reasignar cualquier parámetro a cualquier CC; mapeo persistente y restaurable.
+- **Aviso sutil** del último control que se mueve (knob, fader, rueda, pad): nombre, barra y valor, para cuando no ves todos los controles.
+- Qué modelos están verificados y cuáles no: [`docs/13-controladores-midi.md`](docs/13-controladores-midi.md).
 - Scroll wheel, arrastre y teclado (flechas, Home/End) en todos los knobs.
 
 ### Visualización en tiempo real
@@ -101,7 +126,15 @@ bun run serve      # → http://127.0.0.1:4173
 |---|---|
 | ![Laboratorio](docs/capturas/laboratorio.png) | ![Réplica](docs/capturas/replica-superada.png) |
 
-También hay versión oscura y móvil en [`docs/capturas/`](docs/capturas/).
+| Secuenciador | Editando el sonido de una pista |
+|---|---|
+| ![Secuenciador](docs/capturas/secuenciador.png) | ![Editando](docs/capturas/secuenciador-editando.png) |
+
+| Secuenciador en móvil | Lección m14 con rejilla |
+|---|---|
+| ![Secuenciador móvil](docs/capturas/secuenciador-movil.png) | ![Lección m14](docs/capturas/leccion-m14.png) |
+
+También hay versión oscura y móvil en [`docs/capturas/`](docs/capturas/). *(La captura de «Réplica superada» es anterior al rediseño ASCII.)*
 
 ---
 
@@ -129,10 +162,12 @@ synth-academy/
 │  ├─ app.css                 tokens, reset, botones, utilidades
 │  ├─ views/                  Inicio, Curso, Lección, Laboratorio, Progreso, Ajustes
 │  └─ lib/
-│     ├─ audio/               params, engine (voces + FX), fft, análisis, preview
+│     ├─ audio/               params, engine (voces + FX), sequencer (reloj + pistas), fft, análisis, preview
+│     ├─ sequencer/           modelo 4×16, escalas, plantillas, saneado y códec del enlace compartido
+│     ├─ midi-profiles.ts     perfiles de teclados, detección por nombre y autoasignación
 │     ├─ content/             tipos, fuentes, parches, 15 módulos, agregador, goals
 │     ├─ components/          Knob, Segmented, visualizadores, Piano, bloques, Toasts…
-│     ├─ stores/              synth, progress, presets, settings, nav, midi, ui (runes)
+│     ├─ stores/              synth, sequencer, progress, presets, settings, nav, midi, ui (runes)
 │     ├─ presets.ts           12 presets de fábrica
 │     ├─ synth-config.ts      catálogo declarativo de controles
 │     ├─ badges.ts            logros
@@ -140,7 +175,7 @@ synth-academy/
 ├─ scripts/
 │  ├─ serve-dist.mjs          servidor estático Bun para dist/
 │  └─ browser-check.mjs       verificación E2E con playwright-core (Chrome)
-├─ docs/                      especificación (00–09) + notas de implementación (10) + capturas
+├─ docs/                      especificación (00–09), implementación (10), analítica (11), secuenciador (12), MIDI (13) y capturas
 ├─ public/favicon.svg
 ├─ vite.config.ts / vitest.config.ts / svelte.config.js / tsconfig.json
 └─ package.json
@@ -152,15 +187,18 @@ synth-academy/
 
 | Comprobación | Resultado |
 |---|---|
-| `bun run check` (svelte-check) | **0 errores** · 38 avisos de deprecación de Svelte 5.62 (`class:`, `{@const}`) |
-| `bun run test` (Vitest) | **24/24** tests en 3 archivos (params, FFT/características, contenido) |
-| `bun run build` | OK · JS 367 KB (gzip ≈ 90 KB) · CSS 56,5 KB (gzip ≈ 13 KB) |
-| `bun run test:e2e` (Chrome headless) | **21/21** comprobaciones · 0 errores de consola/página |
+| `bun run check` (svelte-check) | **0 errores** · avisos de deprecación de Svelte 5 (`class:`, `{@const}`) |
+| `bun run test` (Vitest) | **52/52** tests en 8 archivos (params, FFT, contenido, objetivos del secuenciador, modelo, planificador, enlace, perfiles MIDI) |
+| `bun run build` | OK · JS 426 KB (gzip ≈ 138 KB) · CSS 68,7 KB (gzip ≈ 15,6 KB) |
+| `bun run test:e2e` (Chrome headless) | **27 OK / 2 FAIL** · 0 errores de consola. Los 2 fallos («pulsar C4» y «progreso: refleja la actividad») ya fallaban antes del secuenciador: el selector del teclado cambió con el rediseño. |
+
+**No verificado:** el audio solo se ha comprobado de forma automática (el paso avanza, hay nodos conectados), no escuchándolo; los perfiles MIDI
+no se han probado con hardware real. Detalle en [`docs/13`](docs/13-controladores-midi.md).
 
 Lo que cubre el E2E: fuentes cargadas, 15 módulos listados, audio real al pulsar C4, reto por parámetro en vivo,
 quiz, completar + persistir, puntuación de réplica (42 % inicial → **99 %** ajustando el cutoff a 529 Hz),
 preset de fábrica, guardar preset propio, knobs por teclado, progreso, tema oscuro persistente,
-**las 63 lecciones cargan sin errores** y sin scroll horizontal en móvil.
+**las 63 lecciones cargan sin errores**, el secuenciador (▶ avanza, persiste, editar pista, enlace compartido) y sin scroll horizontal en móvil.
 
 ---
 
@@ -172,6 +210,7 @@ preset de fábrica, guardar preset propio, knobs por teclado, progreso, tema osc
   [`06-ejercicios`](docs/06-mecanicas-de-aprendizaje-y-ejercicios.md) · [`07-roadmap`](docs/07-roadmap-y-milestones.md) ·
   [`08-fuentes`](docs/08-referencias-y-fuentes.md) · [`09-glosario`](docs/09-glosario.md)
 - Implementación real y desviaciones: [`docs/10-notas-de-implementacion.md`](docs/10-notas-de-implementacion.md)
+- Analítica: [`docs/11-eventos-umami.md`](docs/11-eventos-umami.md) · Secuenciador: [`docs/12-secuenciador.md`](docs/12-secuenciador.md) · Controladores MIDI: [`docs/13-controladores-midi.md`](docs/13-controladores-midi.md)
 - Diseño: [`DESIGN.md`](DESIGN.md) · Producto: [`PRODUCT.md`](PRODUCT.md)
 
 ---
@@ -187,6 +226,8 @@ preset de fábrica, guardar preset propio, knobs por teclado, progreso, tema osc
   hay una capa `progress`/`presets`/`midi` fácil de intercambiar.
 - **Wavetable y granular** son módulos conceptuales: el laboratorio no tiene motor de granos ni escaneo de tablas
   (el propio curso lo dice).
+- **Secuenciador:** quedan fuera FX por pista, patrones con nombre, pads MIDI → pasos, hi-hat, exportar a WAV y modo canción
+  (lista en el §13 de [`docs/12`](docs/12-secuenciador.md)).
 - Sin PWA/offline, grabación, undo/redo ni diagrama de flujo de señal: están en el roadmap
   ([07-roadmap](docs/07-roadmap-y-milestones.md)) y se quedaron fuera de esta iteración.
 

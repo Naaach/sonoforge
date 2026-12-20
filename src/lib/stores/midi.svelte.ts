@@ -4,6 +4,9 @@ import { synth } from './synth.svelte';
 import { toasts } from './ui.svelte';
 import { tr, trf } from '../i18n';
 import { evento, unaVez } from '../analytics';
+import { PROFILES, isAutoAssignable, matchProfile, nextFreeTarget, type ControllerProfile } from '../midi-profiles';
+
+export { PROFILES, type ControllerProfile };
 
 const STORE_KEY = 'timbre.midi.v1';
 
@@ -48,39 +51,9 @@ const KNOB_BY_PATH = new Map(KNOBS.map((k) => [k.path, k]));
 
 export const ASSIGNABLE_KNOBS: KnobInfo[] = KNOBS;
 
-const KNOB_TARGETS = [
-  'filter.cutoff',
-  'filter.q',
-  'ampEnv.attack',
-  'ampEnv.release',
-  'filter.envAmount',
-  'lfo.rate',
-  'lfo.depth',
-  'volume'
-];
-
-/** Ocho CC consecutivos → los ocho parámetros más útiles, en este orden. */
-function eightKnobs(firstCc: number): Record<string, string> {
-  return Object.fromEntries(KNOB_TARGETS.map((path, i) => [`cc:${firstCc + i}`, path]));
-}
-
-export interface ControllerProfile {
-  id: string;
-  name: string;
-  /** Patrón para elegir el perfil solo con el nombre del dispositivo. */
-  match?: RegExp;
-  bindings: Record<string, string>;
-}
-
-/** Perfiles de fábrica. "generic" parte vacío: todo se asigna con MIDI Learn. */
-export const PROFILES: ControllerProfile[] = [
-  { id: 'mpk', name: 'Akai MPK Mini MK3', match: /mpk/i, bindings: eightKnobs(70) },
-  { id: 'launchkey', name: 'Novation Launchkey Mini', match: /launchkey/i, bindings: eightKnobs(21) },
-  { id: 'generic', name: 'Genérico (MIDI Learn)', bindings: {} }
-];
 const PROFILE_BY_ID = new Map(PROFILES.map((p) => [p.id, p]));
 
-/** Mapeo por defecto de los 8 knobs del Akai MPK Mini MK3 (CC 70–77, canal 1). */
+/** Mapeo por defecto de los 8 knobs del Akai MPK Mini (CC 70–77). */
 export const DEFAULT_BINDINGS: Record<string, string> = PROFILES[0].bindings;
 
 class MidiStore {
@@ -210,13 +183,32 @@ class MidiStore {
     this.autoProfile();
   }
 
-  /** Si nadie eligió perfil, lo deducimos del nombre del primer dispositivo conectado. */
+  private announced = new Set<string>();
+
+  /**
+   * Si nadie eligió perfil, lo deducimos del dispositivo conectado (nombre + fabricante: la Web MIDI API no da
+   * más). Si no lo conocemos, pasa a «auto»: aprende los primeros CC que muevas. No pisa asignaciones propias.
+   */
   private autoProfile(): void {
     if (this.profileChosen) return;
-    const name = this.inputs.find((i) => i.connected)?.name;
-    if (!name) return;
-    const hit = PROFILES.find((p) => p.match?.test(name));
-    if (hit && hit.id !== this.profile) this.setProfile(hit.id, false);
+    const dev = this.access && [...this.access.inputs.values()].find((i) => i.state === 'connected');
+    if (!dev) return;
+    const name = dev.name ?? '';
+    const hit = matchProfile(name, dev.manufacturer ?? '');
+    const target = hit ?? PROFILE_BY_ID.get('auto');
+    if (!target) return;
+    const untouched = JSON.stringify(this.bindings) === JSON.stringify(PROFILE_BY_ID.get(this.profile)?.bindings ?? {});
+    if (target.id !== this.profile && untouched) this.setProfile(target.id, false);
+    if (!this.announced.has(name)) {
+      this.announced.add(name);
+      toasts.push(
+        hit
+          ? trf('Detectado: {name}. Knobs asignados automáticamente.', { name })
+          : trf('Detectado: {name}. Mueve tus knobs: los primeros ocho se asignan solos.', { name }),
+        'ok'
+      );
+      evento('midi-detectado', { perfil: target.id });
+    }
   }
 
   setProfile(id: string, chosen = true): void {
@@ -301,7 +293,17 @@ class MidiStore {
       return;
     }
 
-    const path = this.bindings[key];
+    let path = this.bindings[key];
+    if (!path && PROFILE_BY_ID.get(this.profile)?.autoAssign && isAutoAssignable(cc)) {
+      const free = nextFreeTarget(this.bindings);
+      if (free) {
+        this.bindings = { ...this.bindings, [key]: free };
+        this.persistBindings();
+        path = free;
+        evento('midi-auto-asignado', { parametro: free });
+        toasts.push(trf('{control} → {target} (automático)', { control: this.labelForKey(key), target: tr(KNOB_BY_PATH.get(free)?.label ?? free) }), 'ok');
+      }
+    }
     const knob = path ? KNOB_BY_PATH.get(path) : undefined;
     if (!path || !knob) {
       this.showHud(this.labelForKey(key), String(value), value / 127); // sin asignar: se ve igual que se mueve

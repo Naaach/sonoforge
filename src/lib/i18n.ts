@@ -73,8 +73,8 @@ export const EN: Record<string, string> = {
   'El módulo 0 te enseña a leer el sonido.': 'Module 0 teaches you to read sound.',
   Ir: 'Go',
   'De cero a diseñar sonidos': 'From zero to designing sounds',
-  'Un recorrido de catorce módulos. Primero entiendes, luego tocas, luego compruebas.':
-    'A journey through fourteen modules. First you understand, then you play, then you check.',
+  'Un recorrido de quince módulos. Primero entiendes, luego tocas, luego compruebas.':
+    'A journey through fifteen modules. First you understand, then you play, then you check.',
   'Ver el curso completo': 'See the full course',
   'Todo lo que escuchas, lo ves.': 'Everything you hear, you see.',
   'Ningún parámetro cambia a ciegas: cada gesto mueve una gráfica en tiempo real.':
@@ -463,6 +463,10 @@ export const EN: Record<string, string> = {
   "JSON inválido.": "Invalid JSON.",
   "formato no reconocido": "unrecognised format",
   "No se pudo iniciar el audio.": "Could not start the audio.",
+  "Automático (aprende tus knobs)": "Automatic (learns your knobs)",
+  "Detectado: {name}. Knobs asignados automáticamente.": "Detected: {name}. Knobs assigned automatically.",
+  "Detectado: {name}. Mueve tus knobs: los primeros ocho se asignan solos.": "Detected: {name}. Move your knobs: the first eight assign themselves.",
+  "{control} → {target} (automático)": "{control} → {target} (automatic)",
   "Con un paso seleccionado, la tecla escribe su nota.": "With a step selected, a key writes its note.",
   "Enlace copiado. Quien lo abra oirá tu patrón con tus sonidos; no se guarda en ningún servidor.": "Link copied. Whoever opens it will hear your pattern with your sounds; nothing is stored on a server.",
   "El enlace no es válido o es de otra versión.": "The link is not valid or is from another version.",
@@ -494,7 +498,7 @@ export const EN: Record<string, string> = {
   "encendido": "on",
   "acento": "accent",
   "Sonido de la pista": "Track sound",
-  "Pista del secuenciador": "Track",
+  "Pista n.º": "Track no.",
   "Silenciar": "Mute",
   "Volumen": "Volume",
   "Tipo de pista": "Track type",

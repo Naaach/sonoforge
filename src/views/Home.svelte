@@ -132,7 +132,7 @@
     <div class="section-head">
       <div>
         <h2>{tr('De cero a diseñar sonidos')}</h2>
-        <p>{tr('Un recorrido de catorce módulos. Primero entiendes, luego tocas, luego compruebas.')}</p>
+        <p>{tr('Un recorrido de quince módulos. Primero entiendes, luego tocas, luego compruebas.')}</p>
       </div>
       <a class="head-link" href="#/curso">{tr('Ver el curso completo')} <Ico n="right" size={15} /></a>
     </div>
