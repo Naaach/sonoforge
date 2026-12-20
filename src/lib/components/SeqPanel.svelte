@@ -167,7 +167,7 @@
           </select>
         </div>
 
-        <div class="cells" role="group" aria-label={`${tr('Pista del secuenciador')} ${t + 1}`}>
+        <div class="cells" role="group" aria-label={`${tr('Pista n.º')} ${t + 1}`}>
           {#each tk.steps as st, s (s)}
             <button
               id={`seq-${t}-${s}`}
@@ -200,7 +200,7 @@
   </div>
 
   <div class="strip card">
-    <span class="lbl">{tr('Pista del secuenciador')} {seq.selectedTrack + 1} · {sel.name}</span>
+    <span class="lbl">{tr('Pista n.º')} {seq.selectedTrack + 1} · {sel.name}</span>
     <div class="seg" role="group" aria-label={tr('Tipo de pista')}>
       <button class="seg-btn" class:active={sel.kind === 'drum'} onclick={() => seq.setKind(seq.selectedTrack, 'drum')}>{tr('Percusión')}</button>
       <button class="seg-btn" class:active={sel.kind === 'melodic'} onclick={() => seq.setKind(seq.selectedTrack, 'melodic')}>{tr('Melódica')}</button>
@@ -228,7 +228,7 @@
   {#if seq.editing !== null}
     <div class="editbar card" role="status">
       <p>
-        <b>{tr('Editando')}: {tr('Pista del secuenciador')} {seq.editing + 1} · {p.tracks[seq.editing].name}</b>
+        <b>{tr('Editando')}: {tr('Pista n.º')} {seq.editing + 1} · {p.tracks[seq.editing].name}</b>
         {#if p.tracks[seq.editing].source === 'custom'}<span class="chip chip-warn">{tr('Modificado')}</span>{/if}
         <br />{tr('Lo que muevas en el rack (o en los knobs del MPK) se oye en el loop.')}
       </p>
