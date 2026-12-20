@@ -33,6 +33,9 @@ class SynthStore {
     }
   }
 
+  /** El secuenciador se queda con las notas del teclado/MIDI (devuelve true si ya las ha tocado él). */
+  noteInterceptor: ((note: number, velocity: number) => boolean) | null = null;
+
   /** Notas cuyo noteOff llegó antes de que terminase noteOn (primer clic, audio aún arrancando). */
   private pendingOff = new Set<number>();
 
@@ -40,6 +43,11 @@ class SynthStore {
     this.pendingOff.delete(note);
     await this.ensureAudio();
     if (!this.engine.started) return;
+    if (this.noteInterceptor?.(note, velocity)) {
+      if (!this.activeNotes.includes(note)) this.activeNotes = [...this.activeNotes, note]; // la tecla se ilumina igual
+      this.lastNote = note;
+      return;
+    }
     this.engine.noteOn(note, velocity);
     if (!this.activeNotes.includes(note)) this.activeNotes = [...this.activeNotes, note];
     this.lastNote = note;
@@ -69,9 +77,13 @@ class SynthStore {
     else await this.noteOn(note, velocity);
   }
 
+  /** El secuenciador se engancha aquí para recibir los cambios del rack mientras edita una pista. */
+  onParamsChange: ((p: SynthParams) => void) | null = null;
+
   setParam(path: string, value: number | string): void {
     setByPath(this.params, path, value);
     this.engine.setParams(this.params);
+    this.onParamsChange?.(this.params);
   }
 
   setAll(params: SynthParams): void {

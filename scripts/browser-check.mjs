@@ -72,9 +72,9 @@ await step('home: título y hero', async () => {
   if (!h1.includes('El sonido se entiende')) throw new Error('h1 inesperado: ' + h1);
   return title;
 });
-await step('home: 14 módulos listados', async () => {
+await step('home: 15 módulos listados', async () => {
   const n = await page.locator('.module-row').count();
-  if (n !== 14) throw new Error('module-row = ' + n);
+  if (n !== 15) throw new Error('module-row = ' + n);
   return `${n} módulos`;
 });
 await step('home: fuentes cargadas', async () => {
@@ -304,7 +304,7 @@ await page.locator('button[aria-label="Cambiar a tema claro"]').click();
 // ---------------------------------------------------------------------------
 // 6. Todas las lecciones cargan sin errores
 // ---------------------------------------------------------------------------
-await step('las 58 lecciones cargan sin lanzar errores', async () => {
+await step('las 63 lecciones cargan sin lanzar errores', async () => {
   const ids = await page.evaluate(async () => {
     return window.__TIMBRE_LESSON_IDS__ ?? null;
   });
@@ -324,7 +324,7 @@ await step('las 58 lecciones cargan sin lanzar errores', async () => {
     }
   }
   const all = await page.locator('.cm-lesson').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
-  if (all.length !== 58) throw new Error('lecciones enlazadas = ' + all.length);
+  if (all.length !== 63) throw new Error('lecciones enlazadas = ' + all.length);
   let count = 0;
   for (const href of all) {
     await go(href);
@@ -332,6 +332,62 @@ await step('las 58 lecciones cargan sin lanzar errores', async () => {
     count++;
   }
   return `${count} lecciones cargadas`;
+});
+
+// ---------------------------------------------------------------------------
+// 6b. Secuenciador (docs/12 §9)
+// ---------------------------------------------------------------------------
+await go('#/laboratorio/secuenciador');
+await page.waitForTimeout(500);
+
+await step('secuenciador: ▶ arranca y el paso actual avanza', async () => {
+  await page.getByRole('button', { name: 'Reproducir' }).click();
+  await page.waitForSelector('.cell.now', { timeout: 3000 });
+  const a = await page.evaluate(() => [...document.querySelectorAll('#seq-0-0, .cell')].findIndex((c) => c.classList.contains('now')));
+  await page.waitForTimeout(700);
+  const b = await page.evaluate(() => [...document.querySelectorAll('.cell')].findIndex((c) => c.classList.contains('now')));
+  if (a === b) throw new Error('el indicador no se mueve');
+  await page.getByRole('button', { name: 'Parar' }).click();
+  return `paso ${a} → ${b}`;
+});
+
+await step('secuenciador: un paso encendido sobrevive a recargar', async () => {
+  const cell = page.locator('#seq-1-0');
+  const before = await cell.getAttribute('aria-pressed');
+  await cell.click();
+  await page.waitForTimeout(500); // debounce de 300 ms
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForSelector('#seq-1-0');
+  const after = await page.locator('#seq-1-0').getAttribute('aria-pressed');
+  if (before === after) throw new Error('no persistió');
+});
+
+await step('secuenciador: editar el sonido de una pista y volver', async () => {
+  await page.getByRole('button', { name: 'Editar el sonido de la pista' }).click();
+  await page.waitForSelector('.workbench');
+  await page.getByRole('button', { name: 'Dejar de editar' }).click();
+  await page.waitForTimeout(200);
+  if (await page.locator('.workbench').count()) throw new Error('el rack sigue visible');
+});
+
+await step('secuenciador: enlace compartido → banner y ▶', async () => {
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
+  await page.getByRole('button', { name: 'Compartir' }).click();
+  await page.waitForTimeout(300);
+  const url = await page.evaluate(() => navigator.clipboard.readText());
+  if (!url.includes('?p=v1')) throw new Error('enlace inesperado: ' + url.slice(0, 80));
+  const p2 = await ctx.newPage();
+  await p2.goto(url, { waitUntil: 'load' });
+  await p2.waitForSelector('text=Guardar copia', { timeout: 5000 });
+  await p2.getByRole('button', { name: 'Escuchar' }).click();
+  await p2.waitForSelector('.cell.now', { timeout: 3000 });
+  if (p2.url().includes('?p=')) throw new Error('la query sigue en la barra');
+  await p2.close();
+});
+
+await step('secuenciador: el Laboratorio sigue igual', async () => {
+  await go('#/laboratorio');
+  await page.waitForSelector('.workbench');
 });
 
 // ---------------------------------------------------------------------------
@@ -352,6 +408,13 @@ await mpage.screenshot({ path: join(outDir, 'mobile-home.png'), fullPage: true }
 const overflowHome = await mpage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 if (overflowHome > 1) fail('móvil home: sin scroll horizontal', 'overflow=' + overflowHome);
 else ok('móvil home: sin scroll horizontal');
+
+await mpage.evaluate(() => { window.location.hash = '#/laboratorio/secuenciador'; });
+await mpage.waitForTimeout(600);
+await mpage.screenshot({ path: join(outDir, 'mobile-seq.png'), fullPage: true });
+const overflowSeq = await mpage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+if (overflowSeq > 1) fail('móvil secuenciador: sin scroll horizontal', 'overflow=' + overflowSeq);
+else ok('móvil secuenciador: sin scroll horizontal');
 
 await mpage.evaluate(() => { window.location.hash = '#/curso/m03-l4'; });
 await mpage.waitForTimeout(600);

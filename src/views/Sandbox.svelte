@@ -13,6 +13,9 @@
   import FilterCurve from '../lib/components/FilterCurve.svelte';
   import EnvelopeView from '../lib/components/EnvelopeView.svelte';
   import Piano from '../lib/components/Piano.svelte';
+  import SeqPanel from '../lib/components/SeqPanel.svelte';
+  import { sequencer as seq } from '../lib/stores/sequencer.svelte';
+  import { nav } from '../lib/stores/nav.svelte';
 
   let selected = $state('init');
   let saveOpen = $state(false);
@@ -89,6 +92,14 @@
 </script>
 
 <div class="sandbox">
+  <div class="sb-tabs" role="tablist" aria-label={tr('Laboratorio')}>
+    <button role="tab" class="sb-tab" class:active={nav.sandboxTab === 'synth'} aria-selected={nav.sandboxTab === 'synth'} onclick={() => nav.goSandbox('synth')}>{tr('Sintetizador')}</button>
+    <button role="tab" class="sb-tab" class:active={nav.sandboxTab === 'seq'} aria-selected={nav.sandboxTab === 'seq'} onclick={() => nav.goSandbox('seq')}>{tr('Secuenciador')}</button>
+  </div>
+
+  {#if nav.sandboxTab === 'seq'}
+    <SeqPanel />
+  {:else}
   <header class="sb-head">
     <div class="sb-title">
       <h1>{tr('Laboratorio')}</h1>
@@ -135,6 +146,9 @@
     </form>
   {/if}
 
+  {/if}
+
+  {#if nav.sandboxTab === 'synth' || seq.editing !== null}
   <div class="workbench">
     <div class="wb-main">
       <section class="module-card card">
@@ -210,6 +224,7 @@
       </div>
     </aside>
   </div>
+  {/if}
 </div>
 
 <style>
@@ -217,6 +232,27 @@
     max-width: var(--content-max);
     margin: 0 auto;
     padding: 28px 28px 88px;
+  }
+
+  .sb-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 18px;
+  }
+
+  .sb-tab {
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+  }
+
+  .sb-tab.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
   }
 
   .sb-head {

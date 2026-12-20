@@ -72,6 +72,8 @@ export interface BuildVoiceOptions {
   bendCents?: number;
   /** 0..1 */
   modWheel?: number;
+  /** No crear osciladores con nivel ~0 (solo el secuenciador; el Laboratorio los necesita para subirlos en vivo). */
+  skipSilent?: boolean;
 }
 
 export function dbForResonance(type: SynthParams['filter']['type'], q: number, second: boolean): number {
@@ -126,6 +128,7 @@ export function buildVoice(ctx: BaseAudioContext, params: SynthParams, o: BuildV
     detune: number,
     level: number
   ) => {
+    if (o.skipSilent && level < 0.0001) return;
     const node = ctx.createOscillator();
     node.type = wave;
     const targetFreq = freq * mult;
@@ -165,9 +168,9 @@ export function buildVoice(ctx: BaseAudioContext, params: SynthParams, o: BuildV
   }
 
   // FM: un seno modula la frecuencia del oscilador 1
-  const osc1Node = oscillators[0].node;
+  const osc1Node = oscillators.find((x) => x.kind === 'osc1')?.node;
   const carrierFreq = freq * Math.pow(2, params.osc1.octave);
-  if (params.fm.amount > 0.001) {
+  if (osc1Node && params.fm.amount > 0.001) {
     const modNode = ctx.createOscillator();
     modNode.type = 'sine';
     modNode.frequency.setValueAtTime(carrierFreq * params.fm.ratio, o.startTime);
@@ -364,7 +367,7 @@ function disconnectVoice(v: VoiceHandle): void {
   }
 }
 
-function makeImpulse(ctx: BaseAudioContext, seconds = 2.4): AudioBuffer {
+export function makeImpulse(ctx: BaseAudioContext, seconds = 2.4): AudioBuffer {
   const len = Math.floor(ctx.sampleRate * seconds);
   const buf = ctx.createBuffer(2, len, ctx.sampleRate);
   let seed = 987654321;
@@ -380,7 +383,7 @@ function makeImpulse(ctx: BaseAudioContext, seconds = 2.4): AudioBuffer {
   return buf;
 }
 
-function makeDriveCurve(amount: number): Float32Array<ArrayBuffer> {
+export function makeDriveCurve(amount: number): Float32Array<ArrayBuffer> {
   const n = 1024;
   const curve = new Float32Array(n);
   if (amount < 0.001) {
@@ -394,6 +397,26 @@ function makeDriveCurve(amount: number): Float32Array<ArrayBuffer> {
     curve[i] = Math.tanh(k * x) / norm;
   }
   return curve;
+}
+
+/** Aplica en caliente cutoff, resonancia, ondas, niveles y detune a una voz que ya suena. */
+export function applyLiveParams(v: VoiceHandle, p: SynthParams, now: number, bendCents = 0): void {
+  const cutoff = clamp(p.filter.cutoff * v.velCutoffScale, 20, 18000);
+  for (const [i, f] of v.filters.entries()) {
+    f.type = p.filter.type;
+    f.frequency.setTargetAtTime(cutoff, now, 0.015);
+    f.Q.setTargetAtTime(dbForResonance(p.filter.type, p.filter.q, i > 0), now, 0.015);
+  }
+  for (const osc of v.oscillators) {
+    const spec = osc.kind === 'osc1' ? p.osc1 : osc.kind === 'osc2' ? p.osc2 : null;
+    const level = spec ? spec.level : p.sub.level;
+    osc.gain.gain.setTargetAtTime(level * OSC_GAIN, now, 0.012);
+    if (spec) {
+      osc.node.type = spec.wave;
+      osc.baseDetune = spec.detune;
+      osc.node.detune.setTargetAtTime(spec.detune + bendCents, now, 0.012);
+    }
+  }
 }
 
 /**
@@ -414,6 +437,7 @@ export class SynthEngine {
   private reverbNode: ConvolverNode | null = null;
   private reverbWet: GainNode | null = null;
   private limiter: DynamicsCompressorNode | null = null;
+  private extIn: GainNode | null = null;
 
   private voices: VoiceHandle[] = [];
   private held = new Map<number, VoiceHandle>();
@@ -425,6 +449,11 @@ export class SynthEngine {
 
   constructor(params?: SynthParams) {
     if (params) this.params = cloneParams(params);
+  }
+
+  /** Nodo donde enchufar fuentes externas (suman antes del limitador y del analyser). */
+  get externalIn(): AudioNode | null {
+    return this.extIn;
   }
 
   get started(): boolean {
@@ -482,6 +511,11 @@ export class SynthEngine {
     const reverbWet = ctx.createGain();
     reverbWet.gain.value = this.params.fx.reverbMix * 0.35;
 
+    // Entrada externa (secuenciador): después del master del Lab y antes del limitador.
+    const extIn = ctx.createGain();
+    extIn.connect(limiter);
+    this.extIn = extIn;
+
     voiceBus.connect(driveNode);
     driveNode.connect(dry);
     dry.connect(sum);
@@ -526,26 +560,7 @@ export class SynthEngine {
 
     for (const v of this.voices) {
       if (v.released) continue;
-      const cutoff = clamp(p.filter.cutoff * v.velCutoffScale, 20, 18000);
-      for (const [i, f] of v.filters.entries()) {
-        f.type = p.filter.type;
-        f.frequency.setTargetAtTime(cutoff, now, 0.015);
-        f.Q.setTargetAtTime(dbForResonance(p.filter.type, p.filter.q, i > 0), now, 0.015);
-      }
-      for (const osc of v.oscillators) {
-        const spec = osc.kind === 'osc1' ? p.osc1 : osc.kind === 'osc2' ? p.osc2 : null;
-        const level = spec ? spec.level : p.sub.level;
-        osc.gain.gain.setTargetAtTime(level * OSC_GAIN, now, 0.012);
-        if (spec) {
-          osc.node.type = spec.wave;
-          osc.baseDetune = spec.detune;
-          osc.node.detune.setTargetAtTime(
-            spec.detune + this.bendNorm * p.bendRange * 100,
-            now,
-            0.012
-          );
-        }
-      }
+      applyLiveParams(v, p, now, this.bendNorm * p.bendRange * 100);
     }
   }
 

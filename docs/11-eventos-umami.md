@@ -21,7 +21,7 @@ La app usa rutas con `#` (`/#/curso/m03-l1`), que Umami no detecta solo. `inicia
 | `leccion-vista` | Abre una lección (1 vez por lección y visita) | `leccion`, `modulo` |
 | `leccion-completada` | Pulsa «Completar lección» | `leccion`, `modulo` |
 | `modulo-completado` | Completa la última lección de un módulo | `modulo` |
-| `curso-completado` | Completa las 58 lecciones | — |
+| `curso-completado` | Completa las 63 lecciones | — |
 | `quiz-acertado` | Acierta un quiz (la primera vez) | `quiz` |
 | `quiz-fallado` | Primera respuesta equivocada de un quiz en la visita | `quiz` |
 | `reto-superado` | Cumple el objetivo de un reto | `reto` |
@@ -30,6 +30,13 @@ La app usa rutas con `#` (`/#/curso/m03-l1`), que Umami no detecta solo. `inicia
 | `navegacion` | Clic en los botones de la portada | `origen` (`portada`), `destino` (`curso`, `laboratorio`) |
 | `preset-cargado` | Elige un preset en el Laboratorio | `preset` (id de fábrica o `propio`) |
 | `preset-guardado` | Guarda un preset propio | — |
+| `secuenciador-play` | Primer ▶ del secuenciador (1 vez por visita) | — |
+| `secuenciador-plantilla` | Carga una plantilla | `plantilla` (id) |
+| `secuenciador-sonido` | Cambia el sonido de una pista (1 vez por valor y visita) | `preset` (id de fábrica o `propio`) |
+| `secuenciador-midi` | Primera nota escrita desde el teclado en un paso (1 vez por visita) | `modo` (`teclas`) |
+| `secuenciador-editar` | Primera vez que edita el sonido de una pista (1 vez por visita) | — |
+| `secuenciador-compartido` | Copia un enlace del patrón | — |
+| `secuenciador-compartido-abierto` | Abre un enlace compartido | — |
 | `audio-activado` | El audio arranca (1 vez por visita) | — |
 | `midi-conectar-clic` | Pide conectar el teclado MIDI (1 vez por visita) | — |
 | `midi-conectado` | Hay un teclado MIDI conectado (1 vez por visita) | — |
@@ -41,6 +48,8 @@ La app usa rutas con `#` (`/#/curso/m03-l1`), que Umami no detecta solo. `inicia
 | `enlace-externo` | Clic en el crédito del footer | `destino` (`nachodiaz`) |
 
 Los marcados «1 vez por visita» usan `unaVez()`, para que los números se lean como «cuánta gente llegó a…» y no se gaste cupo del plan gratis.
+
+**Privacidad del enlace compartido:** un enlace `#/laboratorio/secuenciador?p=…` lleva el patrón (y su nombre). El script de Umami va con `data-auto-track="false"` y `pagina()` (`analytics.ts`) manda cada página vista —también la primera, al cargar— con la URL **sin la query del fragmento**. Hay que comprobar en producción que en Umami no aparece ningún `?p=`.
 
 ## Cómo añadir uno
 

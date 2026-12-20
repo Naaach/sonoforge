@@ -14,10 +14,11 @@ import { SOURCES } from './sources';
 import { goalMet } from './goals';
 import { DEFAULT_PARAMS, getByPath, mergeParams } from '../audio/params';
 import type { ChallengeBlock, MatchBlock, QuizBlock } from './types';
+import { defaultPattern, patternFromInit } from '../sequencer/model';
 
 describe('estructura del curso', () => {
-  it('hay un curso sustancial (14 módulos, 50+ lecciones)', () => {
-    expect(MODULES).toHaveLength(14);
+  it('hay un curso sustancial (15 módulos, 50+ lecciones)', () => {
+    expect(MODULES).toHaveLength(15);
     expect(TOTAL_LESSONS).toBeGreaterThanOrEqual(50);
     expect(new Set(MODULES.map((m) => m.id)).size).toBe(MODULES.length);
     expect(MODULES.map((m) => m.n)).toEqual(MODULES.map((_, i) => i));
@@ -131,5 +132,24 @@ describe('tipos de bloque', () => {
         if (b.t === 'match') expect((b as MatchBlock).id.length).toBeGreaterThan(2);
       }
     }
+  });
+});
+
+describe('retos del secuenciador', () => {
+  it('cada objetivo seq-* apunta a un bloque seq existente y no se cumple con su patrón inicial', () => {
+    const initials = new Map<string, ReturnType<typeof defaultPattern>>([['lab', defaultPattern()]]);
+    for (const r of LESSON_REFS) for (const b of r.lesson.blocks) if (b.t === 'seq') initials.set(b.id, patternFromInit(b.pattern));
+    const failures: string[] = [];
+    for (const c of ALL_CHALLENGES) {
+      if (!c.goal.kind.startsWith('seq-')) continue;
+      const block = (c.goal as { block: string }).block;
+      if (!initials.has(block)) {
+        failures.push(`${c.id}: bloque inexistente ${block}`);
+        continue;
+      }
+      const ctx = { notesPlayed: 0, customPresets: 0, seqPattern: (id: string) => initials.get(id), seqLoops: () => 0 };
+      if (goalMet(c.goal, DEFAULT_PARAMS, ctx)) failures.push(`${c.id}: ya se cumple al abrir la lección`);
+    }
+    expect(failures).toEqual([]);
   });
 });

@@ -41,14 +41,14 @@
   Env→filtro, LFO rate, LFO depth, Volumen), MIDI Learn, mapeo persistente.
 - Visualización: osciloscopio, espectro logarítmico, curva de filtro real, envolvente ADSR (amp/filtro),
   teclado iluminado por notas.
-- Curso: 14 módulos, 58 lecciones (249 min), 60 quizzes, 43 retos, 3 réplicas con análisis espectral,
+- Curso: 15 módulos, 63 lecciones (284 min), 65 quizzes, 53 retos, 3 réplicas con análisis espectral,
   12 presets de fábrica.
 - Progreso local: lecciones, quizzes, retos, mejores puntuaciones, racha, 11 logros, export/import,
   presets propios, tema claro/oscuro.
 
 ## No-objetivos (v0.1)
 
-- DAW, multipista, grabación o secuenciador.
+- DAW, grabación de audio/MIDI o más de 4 pistas × 16 pasos (el secuenciador por pasos sí existe: [docs/12](docs/12-secuenciador.md)).
 - Edición de samples / motor granular / wavetable (módulo 10 conceptual).
 - Cuentas, backend, sincronización, multijugador.
 - Plugins VST/AU; app móvil nativa (la web es responsive).

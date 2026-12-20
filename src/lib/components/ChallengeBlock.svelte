@@ -4,6 +4,7 @@
   import { goalMet } from '../content/goals';
   import { synth } from '../stores/synth.svelte';
   import { progress } from '../stores/progress.svelte';
+  import { sequencer as seq } from '../stores/sequencer.svelte';
   import { presets } from '../stores/presets.svelte';
   import { tr } from '../i18n';
   import Md from './Md.svelte';
@@ -13,7 +14,9 @@
   const met = $derived(
     goalMet(block.goal, synth.params, {
       notesPlayed: progress.notesPlayed,
-      customPresets: presets.userPresets.length
+      customPresets: presets.userPresets.length,
+      seqPattern: (id) => seq.patternOf(id),
+      seqLoops: (id) => seq.loops[id] ?? 0
     })
   );
   const done = $derived(progress.challenges.includes(block.id));

@@ -42,6 +42,8 @@ for (const section of SECTIONS) {
     }
   }
 }
+const KNOB_FORMAT = new Map<string, (v: number) => string>();
+for (const section of SECTIONS) for (const c of section.controls) if (c.type === 'knob') KNOB_FORMAT.set(c.path, c.format);
 const KNOB_BY_PATH = new Map(KNOBS.map((k) => [k.path, k]));
 
 export const ASSIGNABLE_KNOBS: KnobInfo[] = KNOBS;
@@ -90,6 +92,9 @@ class MidiStore {
   lastAt = $state(0);
   bindings = $state<Record<string, string>>({ ...DEFAULT_BINDINGS });
   learnTarget = $state<string | null>(null);
+  /** Último control que se movió (fader, knob, rueda, pad): lo pinta `MidiHud` unos instantes. */
+  hud = $state<{ label: string; value: string; norm: number; at: number } | null>(null);
+  private hudTimer = 0;
   profile = $state('mpk');
   /** true si la persona eligió el perfil (así no lo cambiamos al detectar un dispositivo). */
   profileChosen = $state(false);
@@ -233,6 +238,12 @@ class MidiStore {
     return i >= 0 ? `Knob ${i + 1}` : `CC ${key.slice(3)}`;
   }
 
+  private showHud(label: string, value: string, norm: number): void {
+    this.hud = { label, value, norm, at: Date.now() };
+    clearTimeout(this.hudTimer);
+    this.hudTimer = window.setTimeout(() => (this.hud = null), 1400);
+  }
+
   private handleMessage(ev: NMidiMessageEvent): void {
     const data = ev.data;
     if (!data || data.length < 2) return;
@@ -243,6 +254,8 @@ class MidiStore {
 
     if (type === 0x90 && d2 > 0) {
       this.lastMessage = `Note On · ${noteName(d1)} · vel ${d2}`;
+      // Los pads del MPK mandan por el canal 10; las teclas ya se ven en el piano.
+      if ((data[0] & 0x0f) === 9) this.showHud(`Pad ${noteName(d1)}`, `vel ${d2}`, d2 / 127);
       void synth.noteOn(d1, d2 / 127);
       return;
     }
@@ -254,6 +267,7 @@ class MidiStore {
     if (type === 0xe0) {
       const bend = ((d2 << 7) | d1) - 8192;
       this.lastMessage = `Pitch Bend · ${bend}`;
+      this.showHud('Pitch bend', String(bend), (bend + 8192) / 16383);
       if (synth.engine.started) synth.engine.setPitchBend(bend / 8192);
       return;
     }
@@ -264,11 +278,13 @@ class MidiStore {
     if (type === 0xb0) {
       if (d1 === 1) {
         this.lastMessage = `Mod Wheel · ${d2}`;
+        this.showHud('Mod wheel', `${Math.round((d2 / 127) * 100)} %`, d2 / 127);
         if (synth.engine.started) synth.engine.setModWheel(d2 / 127);
         return;
       }
       if (d1 === 64) {
         this.lastMessage = `Sustain · ${d2 >= 64 ? 'on' : 'off'}`;
+        this.showHud('Sustain', d2 >= 64 ? 'on' : 'off', d2 / 127);
         if (synth.engine.started) synth.engine.setSustain(d2 >= 64);
         return;
       }
@@ -286,11 +302,14 @@ class MidiStore {
     }
 
     const path = this.bindings[key];
-    if (!path) return;
-    const knob = KNOB_BY_PATH.get(path);
-    if (!knob) return;
+    const knob = path ? KNOB_BY_PATH.get(path) : undefined;
+    if (!path || !knob) {
+      this.showHud(this.labelForKey(key), String(value), value / 127); // sin asignar: se ve igual que se mueve
+      return;
+    }
     const paramValue = fromNormalized(value / 127, knob.min, knob.max, knob.log);
     synth.setParam(path, paramValue);
+    this.showHud(tr(knob.label), KNOB_FORMAT.get(path)?.(paramValue) ?? String(value), value / 127);
   }
 
   private bindCC(key: string, path: string): void {

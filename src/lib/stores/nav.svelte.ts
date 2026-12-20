@@ -6,12 +6,16 @@ export type ViewName = 'home' | 'learn' | 'sandbox' | 'progress' | 'settings';
  *   #/curso          → mapa del curso
  *   #/curso/<id>     → lección
  *   #/laboratorio    → sandbox
+ *   #/laboratorio/secuenciador → sandbox, pestaña del secuenciador
  *   #/progreso       → progreso
  *   #/ajustes        → ajustes
  */
 class NavStore {
   view = $state<ViewName>('home');
   lessonId = $state('');
+  /** Query del fragmento (`#/ruta?p=…`), sin el `?`. */
+  query = $state('');
+  sandboxTab = $state<'synth' | 'seq'>('synth');
   private initialized = false;
 
   init(): void {
@@ -22,13 +26,15 @@ class NavStore {
   }
 
   private parse(): void {
-    const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    this.query = window.location.hash.split('?')[1] ?? '';
+    const parts = window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
     const head = parts[0] ?? '';
     if (head === 'curso') {
       this.view = 'learn';
       this.lessonId = parts[1] ?? '';
     } else if (head === 'laboratorio') {
       this.view = 'sandbox';
+      this.sandboxTab = parts[1] === 'secuenciador' ? 'seq' : 'synth';
       this.lessonId = '';
     } else if (head === 'progreso') {
       this.view = 'progress';
@@ -40,6 +46,11 @@ class NavStore {
       this.view = 'home';
       this.lessonId = '';
     }
+  }
+
+  /** Cambia de pestaña del Laboratorio sin tocar el resto de la ruta. */
+  goSandbox(tab: 'synth' | 'seq'): void {
+    window.location.hash = tab === 'seq' ? '#/laboratorio/secuenciador' : '#/laboratorio';
   }
 
   go(view: ViewName, lessonId?: string): void {
