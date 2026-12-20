@@ -1,6 +1,6 @@
 # 12 — Secuenciador por pasos (4 pistas × 16 pasos)
 
-> **Estado:** propuesta, pendiente de implementar. Desarrolla **RF-SBX-3** de
+> **Estado:** fases 1 y 2 casi completas y fase 3 parcial (bloque `seq`, objetivos `seq-*` y m14); ver «Pendiente» al final. Desarrolla **RF-SBX-3** de
 > [01-requisitos-funcionales](01-requisitos-funcionales.md) y la línea «Secuenciador por pasos» de la fase 5 del
 > [roadmap](07-roadmap-y-milestones.md). Está escrita sobre el código real de la v0.1 (`main` @ `355d79a`).
 >
@@ -676,3 +676,12 @@ con el mismo espíritu que las réplicas de sonido.
 - `src/lib/stores/progress.svelte.ts` — sección `sequencer` en export/import (si se decide).
 - `scripts/browser-check.mjs` — §9.
 - Docs: `README.md`, `PRODUCT.md`, `docs/01` (RF-SBX-3 → este doc), `docs/10`, `docs/11`.
+
+---
+
+## 13. Pendiente respecto a esta propuesta
+
+- **Hecho:** fase 1 completa; fase 2 sin FX por pista, patrones con nombre, grabación por pasos, MIDI de pads y acciones de patrón; fase 3 con bloque `seq`, objetivos `seq-*`, m14 (ES + EN) y tests.
+- **Falta:** FX por pista y selector de delay (RF-SEQ-16), patrones con nombre (RF-SEQ-51), grabación por pasos y pads (RF-SEQ-41/42), acciones de patrón (RF-SEQ-25), hi-hat (RF-SEQ-17), WAV, modo canción, «Replica el ritmo», `tracks`/`lockSounds` del bloque `seq`, y exportar patrones con el progreso.
+- **Añadido fuera de la spec:** aviso sutil del último control MIDI movido (`MidiHud`).
+- El nombre de la lección m14-l2 asume que las gráficas del espectro del rack están visibles; no se ha revisado la redacción con una persona real.

@@ -4,8 +4,8 @@
 
 **🌐 En vivo: <https://sonoforge.nachodiaz.es>** · Español / English (selector arriba a la derecha).
 
-**Sonoforge** es una aplicación web para aprender **síntesis de sonido** desde cero: 14 módulos, 58 lecciones,
-60 quizzes, 43 retos con validación en vivo y 3 ejercicios de «replica el sonido» con análisis espectral real.
+**Sonoforge** es una aplicación web para aprender **síntesis de sonido** desde cero: 15 módulos, 63 lecciones,
+65 quizzes, 53 retos con validación en vivo y 3 ejercicios de «replica el sonido» con análisis espectral real.
 Todo corre en el navegador; no hay backend ni cuentas.
 
 ![Inicio de Sonoforge](docs/capturas/inicio.png)
@@ -67,12 +67,12 @@ bun run serve      # → http://127.0.0.1:4173
 
 ### Curso «0 → héroe»
 
-- **14 módulos**, **58 lecciones**, 249 minutos estimados: fundamentos → osciladores → espectro → filtros →
+- **15 módulos**, **63 lecciones**, 284 minutos estimados: fundamentos → osciladores → espectro → filtros →
   envolventes → LFO → expresión → sustractiva → aditiva → FM → wavetable/granular → efectos → diseño aplicado
   → proyecto final.
 - Cada lección: teoría breve + interacción + fuentes citadas (Roads, Puckette, Smith, Reid/SOS, Ableton, Chowning, W3C…).
-- **60 quizzes** con corrección y explicación.
-- **43 retos** comprobados en vivo contra los parámetros del sintetizador.
+- **65 quizzes** con corrección y explicación.
+- **53 retos** comprobados en vivo contra los parámetros del sintetizador.
 - **3 réplicas de sonido** («replica el sonido») validadas con **análisis espectral offline**:
   centroide, energía aguda, ataque y release comparados con el objetivo en una puntuación 0–100.
 - Laboratorio lateral en cada lección con el panel del sintetizador y el teclado.
@@ -130,7 +130,7 @@ synth-academy/
 │  ├─ views/                  Inicio, Curso, Lección, Laboratorio, Progreso, Ajustes
 │  └─ lib/
 │     ├─ audio/               params, engine (voces + FX), fft, análisis, preview
-│     ├─ content/             tipos, fuentes, parches, 14 módulos, agregador, goals
+│     ├─ content/             tipos, fuentes, parches, 15 módulos, agregador, goals
 │     ├─ components/          Knob, Segmented, visualizadores, Piano, bloques, Toasts…
 │     ├─ stores/              synth, progress, presets, settings, nav, midi, ui (runes)
 │     ├─ presets.ts           12 presets de fábrica
@@ -157,10 +157,10 @@ synth-academy/
 | `bun run build` | OK · JS 367 KB (gzip ≈ 90 KB) · CSS 56,5 KB (gzip ≈ 13 KB) |
 | `bun run test:e2e` (Chrome headless) | **21/21** comprobaciones · 0 errores de consola/página |
 
-Lo que cubre el E2E: fuentes cargadas, 14 módulos listados, audio real al pulsar C4, reto por parámetro en vivo,
+Lo que cubre el E2E: fuentes cargadas, 15 módulos listados, audio real al pulsar C4, reto por parámetro en vivo,
 quiz, completar + persistir, puntuación de réplica (42 % inicial → **99 %** ajustando el cutoff a 529 Hz),
 preset de fábrica, guardar preset propio, knobs por teclado, progreso, tema oscuro persistente,
-**las 58 lecciones cargan sin errores** y sin scroll horizontal en móvil.
+**las 63 lecciones cargan sin errores** y sin scroll horizontal en móvil.
 
 ---
 
@@ -187,7 +187,7 @@ preset de fábrica, guardar preset propio, knobs por teclado, progreso, tema osc
   hay una capa `progress`/`presets`/`midi` fácil de intercambiar.
 - **Wavetable y granular** son módulos conceptuales: el laboratorio no tiene motor de granos ni escaneo de tablas
   (el propio curso lo dice).
-- Sin PWA/offline, grabación, secuenciador, undo/redo ni diagrama de flujo de señal: están en el roadmap
+- Sin PWA/offline, grabación, undo/redo ni diagrama de flujo de señal: están en el roadmap
   ([07-roadmap](docs/07-roadmap-y-milestones.md)) y se quedaron fuera de esta iteración.
 
 Detalle completo en [`docs/10-notas-de-implementacion.md`](docs/10-notas-de-implementacion.md).

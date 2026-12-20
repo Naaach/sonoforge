@@ -5,6 +5,7 @@
     x: '×',
     info: 'i',
     play: '▶',
+    stop: '■',
     volume: '♪',
     sun: '☼',
     moon: '☾',

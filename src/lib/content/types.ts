@@ -26,7 +26,24 @@ export type Goal =
       label: string;
     }
   | { kind: 'note'; label: string }
-  | { kind: 'presets'; min: number; label: string };
+  | { kind: 'presets'; min: number; label: string }
+  // Objetivos sobre el patrón del secuenciador. `block` = id del bloque `seq` de la lección, o 'lab' (el del Laboratorio).
+  | { kind: 'seq-steps'; block: string; track: number; on?: number[]; off?: number[]; min?: number; max?: number; label: string }
+  | { kind: 'seq-avoid'; block: string; track: number; other: number; min: number; label: string }
+  | {
+      kind: 'seq-param';
+      block: string;
+      track: number;
+      path: string;
+      op: 'gte' | 'lte' | 'between' | 'eq';
+      value?: number | string;
+      min?: number;
+      max?: number;
+      label: string;
+    }
+  | { kind: 'seq-tempo'; block: string; min: number; max: number; label: string }
+  | { kind: 'seq-loops'; block: string; min: number; label: string }
+  | { kind: 'seq-own'; block: string; min: number; label: string };
 
 export interface TextBlock {
   t: 'p';
@@ -83,7 +100,22 @@ export interface TryBlock {
   note?: number;
 }
 
-export type Block = TextBlock | SubheadBlock | TipBlock | QuizBlock | ChallengeBlock | MatchBlock | TryBlock;
+/** Patrón inicial (parcial) de un bloque `seq`. Pasos numerados 1–16. */
+export interface SeqInit {
+  /** Plantilla de partida (por defecto `vacio`). */
+  template?: string;
+  bpm?: number;
+  tracks?: Record<number, { on?: number[]; degrees?: Record<number, number>; patch?: DeepPartial<SynthParams> }>;
+}
+
+export interface SeqBlock {
+  t: 'seq';
+  /** Espacio de patrón propio de la lección; 'lab' usa el del Laboratorio. */
+  id: string;
+  pattern?: SeqInit;
+}
+
+export type Block = TextBlock | SubheadBlock | TipBlock | QuizBlock | ChallengeBlock | MatchBlock | TryBlock | SeqBlock;
 
 export interface Lesson {
   id: string;

@@ -9,7 +9,7 @@ qué está implementado, qué se desvió y qué queda para después.
 |---|---|
 | Estado | **Aplicación funcional** (v0.1), build de producción verificado |
 | Stack real | Bun 1.4 · Svelte 5.62 · Vite 6.4 · TypeScript 5.9 · Vitest 3.2 · playwright-core |
-| Curso | 14 módulos · 58 lecciones · 249 min · **60 quizzes** · **43 retos** · **3 réplicas** |
+| Curso | 15 módulos · 63 lecciones · 284 min · **65 quizzes** · **53 retos** · **3 réplicas** |
 | Presets de fábrica | 12 |
 | Motor | Web Audio API, 10 voces, 2 osc + sub + ruido + FM + filtro + 2 ADSR + LFO + 3 FX |
 | MIDI | Web MIDI API, mapeo MPK Mini MK3 + MIDI Learn |
@@ -69,7 +69,7 @@ y devuelve una puntuación 0–100 + una pista concreta por rasgo. La nota del e
 - UI: knobs arrastrables + rueda + teclado + ARIA; selectores segmentados; piano virtual (teclado real y
   puntero); panel por pestañas en lección; rack completo en Laboratorio.
 - Visualización: osciloscopio, espectro logarítmico, curva de filtro real, envolvente ADSR (amp + filtro).
-- Contenido: 14 módulos, 58 lecciones, 60 quizzes, 43 retos, 3 réplicas, fuentes por lección, glosario.
+- Contenido: 15 módulos, 63 lecciones, 65 quizzes, 53 retos, 3 réplicas, fuentes por lección, glosario.
 - Progreso: lecciones, quizzes, retos, mejores puntuaciones, notas tocadas, racha, logros, export/import,
   reset. Presets propios y mapeo MIDI persistentes.
 - Ajustes: tema claro/oscuro persistente, estado de audio (sample rate/estado del contexto), MIDI Learn,
@@ -92,7 +92,8 @@ y devuelve una puntuación 0–100 + una pista concreta por rasgo. La nota del e
 | Spectrograma, vectroscopio, freeze | RF-VIS-9/10/11 | No. |
 | Osciloscopio | RF-VIS-1 | Representa la **onda del generador** (suma de osc1 + osc2 + sub, pre-filtro), calculada analíticamente y **fija** (sincronizada a la nota), en lugar del buffer de salida en crudo; evita el barrido/aliasing mareante. |
 | Diagrama de flujo de señal | RF-VIS-6 | No. |
-| Grabación, secuenciador, export WAV | RF-SBX-2/3/4 | No. |
+| Grabación, export WAV | RF-SBX-2/4 | No. |
+| Secuenciador 4 × 16 | RF-SBX-3 | Fase 1 de [12-secuenciador](12-secuenciador.md): transporte, 4 pistas con presets, escala, acentos, plantillas, persistencia. |
 | i18n | RNF-ESC-3 | No; textos en español. |
 | Wavetable / granular | RF-SYN-19, módulo 10 | Módulo **conceptual**; sin motor de tablas/granos (el curso lo dice). |
 | Chorus / distorsión «clásica» | RF-SYN-16 | Hay delay, reverb y drive (saturación); no chorus/flanger. |
@@ -141,7 +142,7 @@ Quedan **parciales o sin cubrir**, con carácter honesto, los siguientes:
 - `bun run build` → OK (JS 367 KB / gzip ≈ 90 KB; CSS 56,5 KB / gzip ≈ 13 KB).
 - `node scripts/browser-check.mjs` (Chrome headless, 1440×900 + 390×844) → **21/21**, 0 errores de consola.
   Incluye: audio real (notesPlayed≥1), reto en vivo, quiz, completar, réplica 42 %→99 % con cutoff 529 Hz,
-  preset de fábrica/guardado, knobs con teclado, progreso, tema oscuro persistente, 58 lecciones sin errores,
+  preset de fábrica/guardado, knobs con teclado, progreso, tema oscuro persistente, 63 lecciones sin errores,
   sin overflow horizontal en móvil.
 - Capturas en `docs/capturas/` (inicio, lección, laboratorio, réplica superada, oscuro, móvil).
 

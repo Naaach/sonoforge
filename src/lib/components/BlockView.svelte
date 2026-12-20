@@ -6,6 +6,7 @@
   import ChallengeBlock from './ChallengeBlock.svelte';
   import TryBlock from './TryBlock.svelte';
   import MatchBlock from './MatchBlock.svelte';
+  import SeqPanel from './SeqPanel.svelte';
 
   let { block, lessonNote = 57 }: { block: Block; lessonNote?: number } = $props();
 </script>
@@ -27,6 +28,8 @@
   <TryBlock {block} {lessonNote} />
 {:else if block.t === 'match'}
   <MatchBlock {block} {lessonNote} />
+{:else if block.t === 'seq'}
+  <SeqPanel slot={block.id} init={block.pattern} />
 {/if}
 
 <style>

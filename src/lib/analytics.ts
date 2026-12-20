@@ -36,7 +36,8 @@ export function unaVez(clave: string, nombre: string, datos?: Datos): void {
 /** La app usa rutas con «#», que Umami no detecta solo: cada cambio es una página vista. */
 function pagina(): void {
   try {
-    umami()?.track();
+    // Sin la query del fragmento: un enlace compartido (`?p=…`) lleva el patrón y su nombre, y no debe llegar a Umami.
+    umami()?.track((props: Record<string, unknown>) => ({ ...props, url: String(props.url ?? '').split('?')[0] }));
   } catch {
     /* ignorar */
   }
@@ -61,5 +62,7 @@ function alHacerClic(e: MouseEvent): void {
 export function iniciarAnalitica(): void {
   if (typeof window === 'undefined') return;
   window.addEventListener('hashchange', pagina);
+  // `data-auto-track="false"` en index.html: la primera página vista la mandamos nosotros, ya saneada.
+  window.addEventListener('load', pagina);
   document.addEventListener('click', alHacerClic);
 }

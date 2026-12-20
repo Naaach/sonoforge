@@ -16,6 +16,7 @@
   import ProgressView from './views/ProgressView.svelte';
   import SettingsView from './views/SettingsView.svelte';
   import Toasts from './lib/components/Toasts.svelte';
+  import MidiHud from './lib/components/MidiHud.svelte';
   import Boot from './lib/components/Boot.svelte';
 
   const items: { view: ViewName; label: string }[] = [
@@ -235,6 +236,7 @@
 
 <Boot />
 <Toasts />
+<MidiHud />
 
 <style>
   .skip-link {

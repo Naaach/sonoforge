@@ -73,7 +73,7 @@ El piano mantiene colores **fijos** (teclas blancas `#ffffff`, negras `#131a2c`)
   módulos por etapa (Generador → osciloscopio + osc; Filtro → curva interactiva + filtro; Envolvente → ADSR interactiva
   + envolventes; Modulación/FX/Voz), a la derecha el **espectro interactivo** y el **teclado** fijos (sticky).
 - **Inicio**: hero a dos columnas (titular gigante + instrumento vivo con osciloscopio y teclado), lista de
-  14 módulos, banda oscura de método (Toca · Modela · Comprueba), sección Akai con tabla de mapeo.
+  15 módulos, banda oscura de método (Toca · Modela · Comprueba), sección Akai con tabla de mapeo.
 
 ## Componentes
 
