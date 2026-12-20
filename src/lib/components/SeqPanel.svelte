@@ -293,7 +293,7 @@
   .editbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; border: 1px solid var(--accent); }
   .editbar p { flex: 1 1 280px; font-size: 13px; line-height: 1.5; }
   .save { display: flex; gap: 8px; flex-wrap: wrap; }
-  .side header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .side header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; margin-bottom: 8px; }
   .side h2 { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
 
   /* Móvil: solo la pista elegida es editable (2 × 8); las demás quedan como resumen en puntos. */
