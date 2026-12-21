@@ -21,7 +21,7 @@ export const m06: Module = {
       blocks: [
         {
           t: 'p',
-          md: 'Cada tecla del MPK Mini MK3 envía un valor de **velocity** (0–127) según la fuerza con que la pulsas. El sintetizador puede usar ese dato para modular parámetros: volumen, brillo, etc.'
+          md: 'Cada tecla del MPK Mini MK3 envía un valor de **velocity** (0–127) según lo **rápido** que baja la tecla (no la fuerza: para sonar más fuerte basta bajarla más deprisa). El sintetizador puede usar ese dato para modular parámetros: volumen, brillo, etc.'
         },
         {
           t: 'p',
@@ -46,12 +46,12 @@ export const m06: Module = {
           id: 'q-6-1',
           q: '¿Qué es la velocity de una nota MIDI?',
           options: [
-            'La fuerza con la que se pulsa la tecla (0–127)',
+            'Lo rápido que baja la tecla (0–127)',
             'La nota que suena (C, D, E…)',
             'El tiempo que se mantiene pulsada'
           ],
           answer: 0,
-          explain: 'Velocity es la fuerza de pulsación; el número de nota es otro dato distinto del mensaje MIDI.'
+          explain: 'Velocity es la velocidad de pulsación; el número de nota es otro dato distinto del mensaje MIDI.'
         }
       ],
       sources: ['ableton', 'akai']

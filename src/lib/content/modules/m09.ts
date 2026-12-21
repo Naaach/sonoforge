@@ -68,7 +68,11 @@ export const m09: Module = {
       blocks: [
         {
           t: 'p',
-          md: 'El **ratio** es la relación entre la frecuencia del modulador y la de la portadora. Con ratios **enteros** (1, 2, 3, 4…) los parciales resultantes son armónicos: suenan «musicales». Con ratios **no enteros** (3.5, 1.41…) aparecen parciales inarmónicos: campanas, gongs, metal.'
+          md: 'El **ratio** es la relación entre la frecuencia del modulador y la de la portadora. Con ratios **enteros** (1, 2, 3, 4…) los parciales resultantes son armónicos: suenan «musicales». Con ratios **no enteros** (2.5, 3.5…) aparecen parciales inarmónicos: campanas, gongs, metal.'
+        },
+        {
+          t: 'p',
+          md: 'En Sonoforge, el índice real es **8 × cantidad ÷ ratio**: si subes el ratio sin tocar la cantidad, el sonido también pierde bandas laterales. Para comparar ratios de forma justa, sube la cantidad en la misma proporción. Con ratio 1 aparecen todos los armónicos; con 2, solo los impares (hueco, como un clarinete); con 3,5, parciales salteados y no enteros: campana.'
         },
         {
           t: 'challenge',

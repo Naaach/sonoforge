@@ -109,6 +109,10 @@ export const m00: Module = {
         },
         {
           t: 'p',
+          md: 'Decibels do not add up like apples: they count **times**, not amounts. Doubling the amplitude is **+6 dB**; halving it, **−6 dB**. And for something to sound *twice as loud* you need about **+10 dB**. Try it: lower Oscillator 1 level from 100 % to 50 % (−6 dB) and notice whether it sounds half as loud or just a bit quieter.'
+        },
+        {
+          t: 'p',
           md: 'The ear responds logarithmically, so intensity is measured in **decibels (dB)**, not in simple ratios. Doubling the amplitude does not “double” the sensation of volume: to our ears it is a moderate increase.'
         },
         {

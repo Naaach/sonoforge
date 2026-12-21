@@ -21,7 +21,7 @@ export const m06: Module = {
       blocks: [
         {
           t: 'p',
-          md: 'Each key on the MPK Mini MK3 sends a **velocity** value (0–127) depending on how hard you press it. The synthesizer can use that data to modulate parameters: volume, brightness, etc.'
+          md: 'Each key on the MPK Mini MK3 sends a **velocity** value (0–127) depending on how **fast** the key goes down (not how hard: to play louder you just press faster). The synthesizer can use that data to modulate parameters: volume, brightness, etc.'
         },
         {
           t: 'p',
@@ -46,12 +46,12 @@ export const m06: Module = {
           id: 'q-6-1',
           q: 'What is the velocity of a MIDI note?',
           options: [
-            'How hard the key is pressed (0–127)',
+            'How fast the key goes down (0–127)',
             'The note that sounds (C, D, E…)',
             'How long it is held down'
           ],
           answer: 0,
-          explain: 'Velocity is the force of the key press; the note number is a separate piece of data in the MIDI message.'
+          explain: 'Velocity is the speed of the key press; the note number is a separate piece of data in the MIDI message.'
         }
       ],
       sources: ['ableton', 'akai']

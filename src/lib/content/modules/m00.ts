@@ -109,6 +109,10 @@ export const m00: Module = {
         },
         {
           t: 'p',
+          md: 'Los decibelios no se suman como manzanas: cuentan **veces**, no cantidades. Doblar la amplitud son **+6 dB**; dejarla en la mitad, **−6 dB**. Y para que algo te parezca *el doble de fuerte* hacen falta unos **+10 dB**. Prueba: baja el nivel del Oscilador 1 del 100 % al 50 % (−6 dB) y fíjate en si lo oyes a la mitad o solo un poco más bajo.'
+        },
+        {
+          t: 'p',
           md: 'El oído responde de forma logarítmica, así que la intensidad se mide en **decibelios (dB)**, no en proporciones simples. Duplicar la amplitud no «duplica» la sensación de volumen: para nuestro oído supone un aumento moderado.'
         },
         {

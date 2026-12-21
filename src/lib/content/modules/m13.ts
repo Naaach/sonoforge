@@ -86,12 +86,16 @@ export const m13: Module = {
         },
         {
           t: 'p',
+          md: 'Ante un sinte nuevo no leas todos los knobs. Busca cinco cosas, en este orden: la **onda** del oscilador, el **cutoff** y la **resonancia**, cuánto **mueve la envolvente al filtro**, el **ADSR** de amplitud y el **destino del LFO**. Luego haz cuatro sonidos: un bajo sostenido, una línea acid, un pluck y un pad largo. Si te salen los cuatro, ya lo conoces.'
+        },
+        {
+          t: 'p',
           md: 'Retos para seguir: consigue un sonido con FM + reverb que parezca una campana; construye un pad que respire con un LFO de 0,1 Hz; diseña un kick usando solo ruido y un filtro; y sobre todo: **vuelve a escuchar los presets** que guardaste hace unos módulos y mejóralos.'
         },
         {
           t: 'tip',
           title: 'Tu MPK, tu instrumento',
-          md: 'Conecta el Akai y práctica a diario: los knobs (CC 70–77) te dan diez parámetros a mano. En Ajustes → MIDI puedes reasignarlos a lo que más uses. El objetivo es que diseñar un sonido te salga casi sin pensar.'
+          md: 'Conecta el Akai y practica a diario: los knobs (CC 70–77) te dan ocho parámetros a mano. En Ajustes → MIDI puedes reasignarlos a lo que más uses. El objetivo es que diseñar un sonido te salga casi sin pensar.'
         },
         {
           t: 'quiz',

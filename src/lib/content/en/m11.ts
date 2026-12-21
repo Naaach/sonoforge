@@ -73,6 +73,10 @@ export const m11: Module = {
           md: '**Reverb** simulates how a sound bounces around a space: a host of reflections that arrive and die away. It turns a dry, “stuck” sound into something that seems to be in a room or a cathedral.'
         },
         {
+          t: 'p',
+          md: 'A room is a **response**: clap in a church and what comes back is, roughly, the room’s *impulse response*. Sonoforge’s reverb applies a tail like that, 2.4 seconds long, to every instant of your sound (this is called **convolution**). The tail here is synthetic, not a recording of a real room.'
+        },
+        {
           t: 'challenge',
           id: 'ch-11-2',
           title: 'Take it to another room',

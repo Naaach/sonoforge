@@ -17,7 +17,7 @@ export const m10: Module = {
       blocks: [
         {
           t: 'p',
-          md: 'Una **wavetable** es una tabla con muchas «instantáneas» de un ciclo de onda. Un sintetizador wavetable **recorre** esa tabla (la *posición*): al pasar de un ciclo a otro, el timbre **morphá** suavemente. Es como tener muchas formas de onda y deslizarse de una a otra.'
+          md: 'Una **wavetable** es una tabla con muchas «instantáneas» de un ciclo de onda. Un sintetizador wavetable **recorre** esa tabla (la *posición*): al pasar de un ciclo a otro, el timbre **se transforma** suavemente. Es como tener muchas formas de onda y deslizarse de una a otra.'
         },
         {
           t: 'p',

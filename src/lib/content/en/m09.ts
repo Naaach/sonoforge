@@ -68,7 +68,11 @@ export const m09: Module = {
       blocks: [
         {
           t: 'p',
-          md: 'The **ratio** is the relationship between the modulator frequency and the carrier frequency. With **integer** ratios (1, 2, 3, 4…) the resulting partials are harmonic: they sound “musical”. With **non-integer** ratios (3.5, 1.41…) inharmonic partials appear: bells, gongs, metal.'
+          md: 'The **ratio** is the relationship between the modulator frequency and the carrier frequency. With **integer** ratios (1, 2, 3, 4…) the resulting partials are harmonic: they sound “musical”. With **non-integer** ratios (2.5, 3.5…) inharmonic partials appear: bells, gongs, metal.'
+        },
+        {
+          t: 'p',
+          md: 'In Sonoforge, the real index is **8 × amount ÷ ratio**: if you raise the ratio without touching the amount, the sound also loses sidebands. To compare ratios fairly, raise the amount in the same proportion. Ratio 1 gives every harmonic; ratio 2, odd ones only (hollow, clarinet-like); ratio 3.5, skipped, non-integer partials: a bell.'
         },
         {
           t: 'challenge',

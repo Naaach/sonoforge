@@ -18,6 +18,10 @@ export const m14: Module = {
           md: "Una canción empieza por el **pulso**. En 4/4 un compás tiene cuatro tiempos y cada tiempo se divide en cuatro **semicorcheas**: de ahí los 16 pasos de la rejilla. Cada casilla es una semicorchea; el BPM dice cuántos tiempos caben en un minuto."
         },
         {
+          t: "p",
+          md: "**Swing.** Con el swing a 0, los 16 pasos caen como un reloj. Al subirlo, los pasos **pares llegan un poco tarde** y los impares no se mueven: a 33 % cada pareja se reparte 66 / 33, un tresillo; a 50 %, 75 / 25, un galope. Pon charles en los 16 pasos y sube el swing: el ritmo pasa de marchar a caminar."
+        },
+        {
           t: "seq",
           id: "seq-14-1",
           pattern: {
@@ -86,6 +90,10 @@ export const m14: Module = {
         {
           t: "p",
           md: "Cuando dos sonidos graves suenan a la vez se tapan. Aquí el bajo cae justo con el kick. **Dale un hueco a cada uno**: mueve el bajo a pasos donde el kick calla, y mira el espectro para ver cómo se reparten las frecuencias."
+        },
+        {
+          t: "p",
+          md: "Esto se llama **enmascaramiento**: cuando dos sonidos comparten zona, el más fuerte esconde al otro, y los graves tapan hacia arriba con más facilidad que al revés. Tienes tres salidas: **cuándo** suena (mueve los pasos), **dónde** suena (cambia de octava) y **qué** suena (filtra)."
         },
         {
           t: "seq",

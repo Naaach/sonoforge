@@ -129,6 +129,11 @@ export const EN: Record<string, string> = {
 
   // --- LessonView.svelte ----------------------------------------------------
   'Fuentes de esta lección': 'Sources for this lesson',
+  'Para reforzar en vídeo': 'Reinforce with video',
+  'Cargar vídeo': 'Load video',
+  'Se carga desde YouTube (sin cookies hasta que pulses). Subtítulos:': 'Loads from YouTube (no cookies until you press). Subtitles:',
+  'Tramo': 'Segment',
+  'Abrir en YouTube': 'Open on YouTube',
   Anterior: 'Previous',
   'Completar lección': 'Complete lesson',
   'Lección completada': 'Lesson completed',

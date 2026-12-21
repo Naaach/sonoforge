@@ -106,7 +106,7 @@ export const m02: Module = {
         },
         {
           t: 'p',
-          md: 'Por eso la sierra es tan brillante: su espectro está lleno hasta muy arriba. Y por eso, si cierras el filtro mayor, todas tienden a parecerse a un seno.'
+          md: 'Por eso la sierra es tan brillante: su espectro está lleno hasta muy arriba. Y por eso, si cierras mucho el filtro, todas tienden a parecerse a un seno.'
         },
         {
           t: 'try',
