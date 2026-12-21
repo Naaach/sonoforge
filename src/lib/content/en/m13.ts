@@ -86,12 +86,16 @@ export const m13: Module = {
         },
         {
           t: 'p',
+          md: 'With a new synth, do not read every knob. Look for five things, in this order: the oscillator **wave**, the **cutoff** and **resonance**, how much the **envelope moves the filter**, the amplitude **ADSR** and the **LFO destination**. Then make four sounds: a sustained bass, an acid line, a pluck and a long pad. If you get all four, you know it.'
+        },
+        {
+          t: 'p',
           md: 'Challenges to keep going: get a sound with FM + reverb that sounds like a bell; build a pad that breathes with a 0.1 Hz LFO; design a kick using only noise and a filter; and above all: **go back and listen to the presets** you saved a few modules ago and improve them.'
         },
         {
           t: 'tip',
           title: 'Your MPK, your instrument',
-          md: 'Connect the Akai and practise every day: the knobs (CC 70–77) give you ten parameters at your fingertips. In Settings → MIDI you can reassign them to whatever you use most. The goal is for designing a sound to come to you almost without thinking.'
+          md: 'Connect the Akai and practise every day: the knobs (CC 70–77) give you eight parameters at your fingertips. In Settings → MIDI you can reassign them to whatever you use most. The goal is for designing a sound to come to you almost without thinking.'
         },
         {
           t: 'quiz',

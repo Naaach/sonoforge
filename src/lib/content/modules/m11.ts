@@ -73,6 +73,10 @@ export const m11: Module = {
           md: 'La **reverb** simula cómo un sonido rebota en un espacio: una multitud de reflexiones que van llegando y apagándose. Convierte un sonido seco y «pegado» en algo que parece estar en una sala o en una catedral.'
         },
         {
+          t: 'p',
+          md: 'Una sala es una **respuesta**: da una palmada en una iglesia y lo que vuelve es, casi, la *respuesta al impulso* de la sala. La reverb de Sonoforge aplica una cola de ese tipo, de 2,4 segundos, a cada instante de tu sonido (se llama **convolución**). La cola de aquí es sintética, no la grabación de una sala real.'
+        },
+        {
           t: 'challenge',
           id: 'ch-11-2',
           title: 'Llévalo a otra sala',

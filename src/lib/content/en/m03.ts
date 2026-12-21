@@ -208,6 +208,10 @@ export const m03: Module = {
         },
         {
           t: 'p',
+          md: 'The filter does not cut: it **slides down a slope**. With the cutoff at 500 Hz, at 1000 Hz (one octave above) a 12 dB/oct filter leaves ¼ of the amplitude (−12 dB) and a 24 dB/oct one leaves 1/16 (−24 dB). At 2000 Hz you get 1/16 and 1/250. Switch between 12 and 24 while watching the spectrum: the fundamental barely changes; what sinks is the right-hand side.'
+        },
+        {
+          t: 'p',
           md: 'A 24 dB/oct sounds more “closed” and defined; a 12 dB/oct is more open and leaves more air. Classic synthesizers usually offer both.'
         },
         {

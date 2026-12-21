@@ -21,7 +21,7 @@ export const m01: Module = {
         },
         {
           t: 'p',
-          md: 'Es la materia prima de la síntesis **aditiva** (sumar senos) y la portadora habitual de la **FM**. También es el mejor altavoz para entender el resto: si quitas oyendo un seno, oyes lo que hace la frecuencia.'
+          md: 'Es la materia prima de la síntesis **aditiva** (sumar senos) y la portadora habitual de la **FM**. También es la mejor referencia para entender el resto: como no tiene armónicos, lo único que oyes es la frecuencia.'
         },
         {
           t: 'try',
@@ -208,7 +208,11 @@ export const m01: Module = {
         },
         {
           t: 'p',
-          md: 'Al desafinar ligeramente dos osciladores iguales aparece el **batido**: la diferencia de afinación hace que el volumen «ondúle» a una frecuencia igual a esa diferencia. Es el truco de **unison** que engorda leads y pads.'
+          md: 'El batido late tantas veces por segundo como **hercios de diferencia** haya entre los dos osciladores. Con 8 cents de desafinación en A3 (220 Hz) la diferencia es de 1 Hz: un vaivén por segundo. Sube una octava con el mismo detune y late el doble de rápido: por eso un detune que en el bajo suena ancho, en agudo puede sonar nervioso. Prueba con dos senos y el Detune del Oscilador 2 a +8.'
+        },
+        {
+          t: 'p',
+          md: 'Al desafinar ligeramente dos osciladores iguales aparece el **batido**: la diferencia de afinación hace que el volumen «ondule» a una frecuencia igual a esa diferencia. Es el truco de **unison** que engorda leads y pads.'
         },
         {
           t: 'challenge',

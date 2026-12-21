@@ -1,5 +1,15 @@
 import type { DeepPartial, SynthParams } from '../audio/params';
 
+/** Vídeo de refuerzo: se enlaza el fragmento (segundos), no el vídeo entero. */
+export interface LessonVideo {
+  id: string;
+  title: string;
+  lang: 'es' | 'en';
+  /** Pista de subtítulos: ES, EN, con † si no está revisada, o «auto». */
+  subs: string;
+  segments: [number, number][];
+}
+
 export interface Source {
   id: string;
   author: string;

@@ -18,6 +18,10 @@ export const m14: Module = {
           md: "A song starts with the **pulse**. In 4/4 a bar has four beats and each beat splits into four **sixteenth notes**: that is where the 16 steps of the grid come from. Each cell is a sixteenth note; the BPM says how many beats fit in a minute."
         },
         {
+          t: "p",
+          md: "**Swing.** With swing at 0, the 16 steps fall like a clock. Raise it and the **even steps arrive a little late** while the odd ones stay put: at 33 % each pair splits 66 / 33, a triplet feel; at 50 %, 75 / 25, a gallop. Put hi-hats on all 16 steps and raise the swing: the rhythm goes from marching to walking."
+        },
+        {
           t: "seq",
           id: "seq-14-1",
           pattern: {
@@ -86,6 +90,10 @@ export const m14: Module = {
         {
           t: "p",
           md: "When two low sounds play together they mask each other. Here the bass lands right on the kick. **Give each one its own gap**: move the bass to steps where the kick is silent, and watch the spectrum to see how the frequencies are shared."
+        },
+        {
+          t: "p",
+          md: "This is called **masking**: when two sounds share a range, the louder one hides the other, and lows mask upwards more easily than the reverse. You have three ways out: **when** it plays (move the steps), **where** it plays (change octave) and **what** plays (filter)."
         },
         {
           t: "seq",

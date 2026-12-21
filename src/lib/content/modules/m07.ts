@@ -193,7 +193,7 @@ export const m07: Module = {
         {
           t: 'challenge',
           id: 'ch-7-4',
-          title: 'Convirtiértelo en pluck',
+          title: 'Conviértelo en pluck',
           md: 'Baja el **Sustain** de la envolvente de amplitud al **12 % o menos**: la nota se apagará sola aunque mantengas la tecla.',
           goal: {
             kind: 'param',
@@ -238,6 +238,10 @@ export const m07: Module = {
         {
           t: 'p',
           md: 'Un **kick** sintético es un seno grave con una caída de volumen muy rápida. Cuanto más grave lo pongas y más corto sea el decay, más «patada». Un toque de ruido en el ataque da el «clic» inicial.'
+        },
+        {
+          t: 'p',
+          md: '**Truco para el *pitch drop*:** pon el **Glide** en 0,06 s, toca una nota muy aguda (C6) y luego una muy grave (C2). La segunda cae cuatro octavas en un instante: ese es el golpe de un kick. Con 0,02 s es casi un clic; con 0,3 s, un láser. Solo cae la primera grave: si la repites, ya no hay salto.'
         },
         {
           t: 'p',

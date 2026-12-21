@@ -208,6 +208,10 @@ export const m03: Module = {
         },
         {
           t: 'p',
+          md: 'El filtro no corta: **baja una cuesta**. Con el cutoff en 500 Hz, a 1000 Hz (una octava por encima) un filtro de 12 dB/oct deja ¼ de la amplitud (−12 dB) y uno de 24 dB/oct, 1/16 (−24 dB). A 2000 Hz quedan 1/16 y 1/250. Alterna 12 y 24 mirando el espectro: la fundamental casi no cambia; lo que se hunde es la parte derecha.'
+        },
+        {
+          t: 'p',
           md: 'Un 24 dB/oct suena más «cerrado» y definido; un 12 dB/oct es más abierto y deja más aire. Los sintetizadores clásicos suelen ofrecer ambos.'
         },
         {

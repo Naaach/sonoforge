@@ -241,6 +241,10 @@ export const m07: Module = {
         },
         {
           t: 'p',
+          md: '**Pitch drop trick:** set **Glide** to 0.06 s, play a very high note (C6) and then a very low one (C2). The second one falls four octaves in an instant: that is the thump of a kick. At 0.02 s it is almost a click; at 0.3 s, a laser. Only the first low note falls: if you repeat it, there is no jump.'
+        },
+        {
+          t: 'p',
           md: 'Commercial kicks often also have a very fast pitch drop (the so-called *pitch drop*). In this lab you can get very close with a sine an octave down and a very short envelope.'
         },
         {

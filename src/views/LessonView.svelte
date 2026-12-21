@@ -10,6 +10,8 @@
   import { synth } from '../lib/stores/synth.svelte';
   import { toasts } from '../lib/stores/ui.svelte';
   import { unaVez } from '../lib/analytics';
+  import { getVideos } from '../lib/content/videos';
+  import VideoRefuerzo from '../lib/components/VideoRefuerzo.svelte';
   import BlockView from '../lib/components/BlockView.svelte';
   import LabPanel from '../lib/components/LabPanel.svelte';
 
@@ -25,6 +27,7 @@
   const allQuizDone = $derived(quizIds.length === 0 || quizDone === quizIds.length);
   const completed = $derived(progress.completed.includes(lesson.id));
   const sources = $derived(getSources(lesson.sources));
+  const videos = $derived(getVideos(lesson.id));
   const prev = $derived(prevLessonIn(locale.locale, lesson.id));
   const next = $derived(nextLessonIn(locale.locale, lesson.id));
   const suggestedGroup = $derived(suggestGroup(lesson.blocks, module.n));
@@ -88,6 +91,10 @@
           <BlockView {block} lessonNote={lesson.note ?? 57} />
         {/each}
       </div>
+
+      {#if videos.length}
+        <VideoRefuerzo {videos} />
+      {/if}
 
       {#if sources.length}
         <footer class="sources">

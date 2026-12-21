@@ -208,6 +208,10 @@ export const m01: Module = {
         },
         {
           t: 'p',
+          md: 'The beat pulses as many times per second as there are **hertz of difference** between the two oscillators. With 8 cents of detune on A3 (220 Hz) the difference is 1 Hz: one swell per second. Go up an octave with the same detune and it beats twice as fast: that is why a detune that sounds wide in the bass can sound jittery up high. Try two sines with Oscillator 2 Detune at +8.'
+        },
+        {
+          t: 'p',
           md: 'When you slightly detune two identical oscillators, **beating** appears: the difference in tuning makes the volume “undulate” at a frequency equal to that difference. It is the **unison** trick that thickens leads and pads.'
         },
         {
