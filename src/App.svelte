@@ -232,7 +232,7 @@
       <span class="sb-seg">midi <b class:on={midi.connected}>{midi.connected ? 'on' : 'off'}</b></span>
       <span class="sb-seg">{locale.locale}</span>
       <span class="sb-seg sb-grow">{trf('{done} de {total} lecciones completadas', { done: progress.completed.length, total: TOTAL_LESSONS })}</span>
-      <a class="sb-seg sb-credit" href="https://nachodiaz.es"
+      <a class="sb-seg sb-credit" href="https://nachodiaz.es/?utm_source=sonoforge&utm_medium=referral"
         target="_blank"
         rel="noopener noreferrer"
         data-ev="enlace-externo"
